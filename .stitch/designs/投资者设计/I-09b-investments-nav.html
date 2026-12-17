@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>我的投资 - NAV 查询</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#ffdeae",
+            "surface-tint": "#4c6075",
+            "surface-container-low": "#f2f4f6",
+            "on-error": "#ffffff",
+            "on-surface-variant": "#43474c",
+            "primary-container": "#0f2537",
+            "on-tertiary-container": "#419b6d",
+            "on-secondary-fixed": "#281800",
+            "on-secondary": "#ffffff",
+            "surface-container": "#eceef0",
+            "secondary": "#775928",
+            "on-tertiary": "#ffffff",
+            "outline": "#74777d",
+            "inverse-primary": "#b3c9e0",
+            "background": "#f8f9fb",
+            "secondary-container": "#ffd79b",
+            "primary-fixed": "#cfe5fd",
+            "on-primary-container": "#788da3",
+            "surface-dim": "#d8dadc",
+            "surface-container-highest": "#e0e3e5",
+            "on-primary-fixed": "#061d2f",
+            "on-background": "#191c1e",
+            "outline-variant": "#c3c7cd",
+            "on-primary": "#ffffff",
+            "tertiary-container": "#002a17",
+            "secondary-fixed-dim": "#e8c086",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-error-container": "#93000a",
+            "primary": "#000f1d",
+            "on-surface": "#191c1e",
+            "on-secondary-fixed-variant": "#5d4213",
+            "tertiary-fixed": "#9bf5c1",
+            "on-tertiary-fixed": "#002111",
+            "surface-container-high": "#e6e8ea",
+            "on-tertiary-fixed-variant": "#005232",
+            "primary-fixed-dim": "#b3c9e0",
+            "on-secondary-container": "#7a5c2b",
+            "inverse-surface": "#2d3133",
+            "on-primary-fixed-variant": "#34495c",
+            "tertiary": "#001207",
+            "surface-variant": "#e0e3e5",
+            "surface-bright": "#f8f9fb",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "error": "#ba1a1a",
+            "surface": "#f8f9fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Noto Sans"],
+            "display-lg-mobile": ["Noto Sans"],
+            "headline-sm": ["Noto Sans"],
+            "display-lg": ["Noto Sans"],
+            "headline-lg": ["Noto Sans"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Noto Sans"],
+            "body-md": ["Noto Sans"],
+            "headline-lg-mobile": ["Noto Sans"],
+            "body-lg": ["Noto Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen flex justify-center">
+<div class="w-full max-w-[430px] min-h-screen bg-surface flex flex-col relative pb-20">
+<!-- 1. WeChat Native Light Top Bar -->
+<header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm shadow-[0_2px_10px_rgba(15,37,55,0.04)]">
+<div class="flex justify-between items-center w-full px-4 h-11">
+<div class="w-20"></div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">我的投资</h1>
+<div class="w-20 flex justify-end">
+<!-- WeChat Official Capsule Button (··· | ⊙) -->
+<div class="flex items-center bg-surface-container-lowest/90 border border-outline-variant/60 rounded-full px-2.5 py-1 gap-2 shadow-sm">
+<span class="flex items-center gap-0.5 text-on-surface">
+<span class="w-1 h-1 rounded-full bg-on-surface"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface"></span>
+<span class="w-1 h-1 rounded-full bg-on-surface"></span>
+</span>
+<span class="w-px h-3.5 bg-outline-variant/60"></span>
+<span class="w-3.5 h-3.5 rounded-full border-[1.5px] border-on-surface flex items-center justify-center">
+<span class="w-1 h-1 rounded-full bg-on-surface"></span>
+</span>
+</div>
+</div>
+</div>
+<!-- 2. Top 3-Segment Tabs -->
+<nav class="grid grid-cols-3 bg-surface-container-lowest/80 px-2">
+<button class="py-2.5 text-center font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" type="button">
+          当前持仓
+        </button>
+<button class="relative py-2.5 text-center font-label-lg text-label-lg font-semibold text-primary" type="button">
+          NAV 查询
+          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-0.5 bg-primary rounded-full"></span>
+</button>
+<button class="py-2.5 text-center font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" type="button">
+          交易历史
+        </button>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 pt-3 space-y-4">
+<!-- 3. Compact Filter Bar (WeUI Picker Pills) -->
+<section aria-label="筛选条件" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+<button class="shrink-0 inline-flex items-center gap-1 bg-surface-container-lowest border border-outline-variant/50 rounded-full px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low active:opacity-75 transition-all" type="button">
+<span class="truncate max-w-[168px]">大湾区稳健增长私募基金 SPC</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</button>
+<button class="shrink-0 inline-flex items-center gap-1 bg-surface-container-lowest border border-outline-variant/50 rounded-full px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low active:opacity-75 transition-all" type="button">
+<span>A类 (USD)</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</button>
+<button class="shrink-0 inline-flex items-center gap-1 bg-surface-container-lowest border border-outline-variant/50 rounded-full px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-low active:opacity-75 transition-all" type="button">
+<span>近 3 个月 (HKT)</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</button>
+</section>
+<!-- 4. Latest Effective NAV Highlight Card -->
+<section aria-label="最新有效 NAV" class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 shadow-[0_2px_12px_rgba(15,37,55,0.03)]">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-lg text-label-lg text-on-surface-variant">最新有效 NAV</span>
+<span class="inline-flex items-center gap-1 bg-tertiary-fixed text-on-tertiary-fixed-variant px-2.5 py-0.5 rounded-full font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant"></span>
+            当前有效
+          </span>
+</div>
+<div class="mb-3">
+<p class="tabular-nums font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">
+            1.0842 <span class="font-headline-sm text-headline-sm font-semibold text-on-surface-variant">USD</span>
+</p>
+</div>
+<div class="pt-3 border-t border-outline-variant/30 flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+<span>估值日期：2026-12-09 HKT</span>
+<span class="text-outline-variant">|</span>
+<span>发布时间：2026-12-10 09:00 HKT</span>
+</div>
+</section>
+<!-- 5. Historical NAV List Card (WeUI Cells) -->
+<section aria-label="历史 NAV 记录" class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 overflow-hidden shadow-[0_2px_12px_rgba(15,37,55,0.03)]">
+<div class="px-4 py-3 bg-surface-container-low/60 border-b border-outline-variant/30 flex items-center justify-between">
+<h2 class="font-label-lg text-label-lg font-semibold text-on-surface">历史 NAV 记录</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">单位：USD</span>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<!-- Row 1: Current Effective -->
+<div class="px-4 py-3.5 flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-md text-body-md font-medium text-on-surface tabular-nums">2026-12-09 HKT</span>
+<span class="inline-flex items-center bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full font-label-sm text-label-sm">
+                当前有效
+              </span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-primary tabular-nums">1.0842 USD</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">发布于 2026-12-10 09:00 HKT</span>
+</div>
+</div>
+<!-- Row 2: Superseded / Corrected Version -->
+<div class="px-4 py-3.5 bg-surface-container-low/40 flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-md text-body-md text-on-surface-variant tabular-nums">2026-12-09 HKT</span>
+<span class="inline-flex items-center bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded-full font-label-sm text-label-sm">
+                已更正（历史失效）
+              </span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant line-through tabular-nums">1.0810 USD</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-start gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant shrink-0 mt-0.5" data-icon="info">info</span>
+<span class="tabular-nums">已由 2026-12-10 发布之有效版本 1.0842 替代</span>
+</p>
+</div>
+<!-- Row 3: Historical Effective -->
+<div class="px-4 py-3.5 flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-md text-body-md font-medium text-on-surface tabular-nums">2026-11-30 HKT</span>
+<span class="inline-flex items-center bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full font-label-sm text-label-sm">
+                当前有效
+              </span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-primary tabular-nums">1.0765 USD</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">发布于 2026-12-02 10:00 HKT</span>
+</div>
+</div>
+<!-- Row 4: Historical Effective -->
+<div class="px-4 py-3.5 flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-md text-body-md font-medium text-on-surface tabular-nums">2026-10-31 HKT</span>
+<span class="inline-flex items-center bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded-full font-label-sm text-label-sm">
+                当前有效
+              </span>
+</div>
+<div class="flex items-baseline justify-between gap-2">
+<span class="font-headline-sm text-headline-sm text-primary tabular-nums">1.0690 USD</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">发布于 2026-11-03 09:30 HKT</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 6. WeUI Bottom Tab Bar (4 Tabs, Zero Badges) -->
+<nav aria-label="底部导航" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 bg-surface shadow-[0_-4px_16px_rgba(15,37,55,0.06)] flex justify-around items-center px-2 h-14">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150 py-1 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm mt-0.5">资料</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150 py-1 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="swap_horiz">swap_horiz</span>
+<span class="font-label-sm text-label-sm mt-0.5">交易</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center text-primary font-medium active:scale-95 transition-transform duration-150 py-1 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm mt-0.5">投资</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-95 transition-transform duration-150 py-1 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="description">description</span>
+<span class="font-label-sm text-label-sm mt-0.5">文件</span>
+</a>
+</nav>
+</div>
+</body></html>

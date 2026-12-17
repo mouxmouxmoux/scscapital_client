@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>A-05 基金详情与配置页 - HK PE Investor Lifecycle</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#005232",
+            "primary-container": "#0f2537",
+            "surface-container-highest": "#e0e3e5",
+            "on-primary-fixed": "#061d2f",
+            "surface-container-low": "#f2f4f6",
+            "inverse-on-surface": "#eff1f3",
+            "inverse-primary": "#b3c9e0",
+            "secondary": "#775928",
+            "tertiary": "#001207",
+            "on-secondary-fixed-variant": "#5d4213",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "on-background": "#191c1e",
+            "primary-fixed": "#cfe5fd",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#002111",
+            "on-primary-container": "#788da3",
+            "surface-bright": "#f8f9fb",
+            "on-secondary-fixed": "#281800",
+            "outline": "#74777d",
+            "secondary-fixed-dim": "#e8c086",
+            "surface-dim": "#d8dadc",
+            "on-secondary": "#ffffff",
+            "primary": "#000f1d",
+            "on-surface": "#191c1e",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#419b6d",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#b3c9e0",
+            "tertiary-container": "#002a17",
+            "background": "#f8f9fb",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#7a5c2b",
+            "surface-container-high": "#e6e8ea",
+            "surface-container": "#eceef0",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#ffdeae",
+            "inverse-surface": "#2d3133",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#34495c",
+            "surface-variant": "#e0e3e5",
+            "tertiary-fixed": "#9bf5c1",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#c3c7cd",
+            "surface-tint": "#4c6075",
+            "secondary-container": "#ffd79b",
+            "surface": "#f8f9fb",
+            "on-surface-variant": "#43474c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "gutter": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Noto Sans"],
+            "headline-sm": ["Noto Sans"],
+            "headline-md": ["Noto Sans"],
+            "body-sm": ["Noto Sans"],
+            "headline-lg": ["Noto Sans"],
+            "label-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Noto Sans"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex">
+<!-- 左侧固定深海军蓝侧边栏 (220px) -->
+<aside class="w-[220px] shrink-0 bg-primary-container text-on-primary flex flex-col justify-between fixed inset-y-0 left-0 z-30">
+<div>
+<!-- 顶部品牌标识 -->
+<div class="h-16 px-5 flex items-center gap-2.5 border-b border-on-primary-fixed-variant/40">
+<div class="w-7 h-7 rounded bg-on-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-inverse-primary text-[18px]">account_balance</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">私募基金后台</span>
+</div>
+<!-- 6 个导航项 -->
+<nav aria-label="主导航" class="px-3 py-4 space-y-1">
+<a aria-current="page" class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg bg-on-primary/15 text-on-primary font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">pie_chart</span>
+<span class="font-label-lg text-label-lg">基金</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="font-label-lg text-label-lg">客户</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle_outline</span>
+<span class="font-label-lg text-label-lg">申购</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">remove_circle_outline</span>
+<span class="font-label-lg text-label-lg">赎回</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+<span class="font-label-lg text-label-lg">份额</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-on-primary-container hover:bg-on-primary/10 hover:text-on-primary transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span class="font-label-lg text-label-lg">NAV</span>
+</a>
+</nav>
+</div>
+<!-- 底部版本信息 -->
+<div class="px-5 py-4 border-t border-on-primary-fixed-variant/40">
+<p class="font-label-sm text-label-sm text-on-primary-container">HK PE Lifecycle v2.4</p>
+</div>
+</aside>
+<!-- 右侧主工作区 -->
+<div class="flex-1 pl-[220px] flex flex-col min-h-screen min-w-[1220px]">
+<!-- 顶部面包屑与角色栏 -->
+<header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-8 flex items-center justify-between sticky top-0 z-20">
+<!-- 左侧面包屑 -->
+<nav aria-label="面包屑" class="flex items-center gap-2 font-body-md text-body-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">基金管理</a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">基金列表</a>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="text-on-surface font-medium">大湾区稳健增长私募基金 SPC</span>
+</nav>
+<!-- 右侧角色与安全登出 -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant/60">
+<span class="material-symbols-outlined text-[18px] text-primary-container">verified_user</span>
+<span class="font-label-md text-label-md text-on-surface">张伟明 · L3 关键结果维护</span>
+</div>
+<button class="min-h-[44px] px-3.5 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">logout</span>
+<span>安全登出</span>
+</button>
+</div>
+</header>
+<!-- 主内容区 -->
+<main class="flex-1 px-8 py-6 max-w-[1220px] w-full mx-auto space-y-6">
+<!-- 基金头部摘要条 (Header Summary Strip) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex items-center justify-between">
+<div class="space-y-1.5">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">大湾区稳健增长私募基金 SPC</h1>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed-variant border border-tertiary-fixed-dim font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+              正常
+            </span>
+</div>
+<div class="flex items-center gap-4 font-body-sm text-body-sm text-on-surface-variant">
+<span class="tabular-nums font-medium text-on-surface">FUND-HK-2024-01</span>
+<span class="text-outline-variant">|</span>
+<span>开曼群岛独立投资组合公司 (SPC)</span>
+<span class="text-outline-variant">|</span>
+<span>基准币种：USD / HKD</span>
+</div>
+</div>
+<div>
+<button class="min-h-[44px] px-4 rounded-lg border border-error/40 bg-surface-container-lowest hover:bg-error-container/30 text-error font-label-lg text-label-lg flex items-center gap-2 transition-colors" onclick="openStatusModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">warning_amber</span>
+<span>变更基金状态（暂停/关闭）</span>
+</button>
+</div>
+</section>
+<!-- 5 分区水平标签栏 (Tab Bar) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="border-b border-outline-variant px-6 flex items-center gap-8 overflow-x-auto" role="tablist">
+<button aria-selected="false" class="tab-btn py-4 border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label-lg text-label-lg whitespace-nowrap transition-colors" role="tab" type="button">
+            基本资料与可见性
+          </button>
+<button aria-selected="true" class="tab-btn py-4 border-b-2 border-primary-container text-primary-container font-semibold font-label-lg text-label-lg whitespace-nowrap transition-colors" role="tab" type="button">
+            份额类别配置
+          </button>
+<button aria-selected="false" class="tab-btn py-4 border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label-lg text-label-lg whitespace-nowrap transition-colors" role="tab" type="button">
+            申赎规则与汇款指引
+          </button>
+<button aria-selected="false" class="tab-btn py-4 border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label-lg text-label-lg whitespace-nowrap transition-colors" role="tab" type="button">
+            基金发行文件 (PPM)
+          </button>
+<button aria-selected="false" class="tab-btn py-4 border-b-2 border-transparent text-on-surface-variant hover:text-primary font-label-lg text-label-lg whitespace-nowrap transition-colors" role="tab" type="button">
+            线下业务联系信息
+          </button>
+</div>
+<!-- 当前激活 Tab 内容区：份额类别配置 -->
+<div class="p-6 space-y-5">
+<!-- 顶部栏 -->
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">份额类别列表</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">配置各投资者类别的认购门槛、锁定期限及管理费率结构</p>
+</div>
+<button class="min-h-[44px] px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ 新增份额类别</span>
+</button>
+</div>
+<!-- 结构化数据表格 -->
+<div class="border border-outline-variant rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">类别名称</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">适用币种</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant text-right">最低申购金额</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">申赎限制摘要</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">费用摘要</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant text-center">关联文件</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant bg-surface-container-lowest">
+<!-- 第 1 行 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 font-body-md text-body-md font-medium text-on-surface">A类 (零售/个人PI)</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-md text-label-md">USD</span>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums font-medium">USD 100,000.00</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">锁定期6个月，提前15日通知</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums">管理费 1.50% · 业绩 15.00%</td>
+<td class="py-4 px-4 font-body-md text-body-md text-center tabular-nums">
+<span class="inline-flex items-center gap-1 text-primary-container font-medium">
+<span class="material-symbols-outlined text-[16px]">description</span>
+                      2 份
+                    </span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="min-h-[36px] px-3 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-primary-container font-label-md text-label-md transition-colors" type="button">编辑</button>
+</td>
+</tr>
+<!-- 第 2 行 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 font-body-md text-body-md font-medium text-on-surface">B类 (港元)</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-md text-label-md">HKD</span>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums font-medium">HKD 800,000.00</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">锁定期6个月，提前15日通知</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums">管理费 1.50% · 业绩 15.00%</td>
+<td class="py-4 px-4 font-body-md text-body-md text-center tabular-nums">
+<span class="inline-flex items-center gap-1 text-primary-container font-medium">
+<span class="material-symbols-outlined text-[16px]">description</span>
+                      2 份
+                    </span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="min-h-[36px] px-3 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-primary-container font-label-md text-label-md transition-colors" type="button">编辑</button>
+</td>
+</tr>
+<!-- 第 3 行 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 font-body-md text-body-md font-medium text-on-surface">I类 (机构)</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-md text-label-md">USD</span>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface text-right tabular-nums font-medium">USD 500,000.00</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">锁定期12个月，提前30日通知</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums">管理费 1.00% · 业绩 10.00%</td>
+<td class="py-4 px-4 font-body-md text-body-md text-center tabular-nums">
+<span class="inline-flex items-center gap-1 text-primary-container font-medium">
+<span class="material-symbols-outlined text-[16px]">description</span>
+                      2 份
+                    </span>
+</td>
+<td class="py-4 px-4 text-right">
+<button class="min-h-[36px] px-3 rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-primary-container font-label-md text-label-md transition-colors" type="button">编辑</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- 底部紧凑型汇款指引预览卡片（只读） -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary-container">account_balance_wallet</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">基金收款银行与汇款指引预览（只读）</h3>
+</div>
+<a class="font-label-lg text-label-lg text-primary-container hover:text-primary flex items-center gap-1 transition-colors" href="#">
+<span>前往编辑汇款指引 →</span>
+</a>
+</div>
+<div class="pt-4 grid grid-cols-4 gap-6">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">收款银行</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Standard Chartered Bank (HK)</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">收款账户名称</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">GBA Growth Private Fund SPC</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">SWIFT 代码</p>
+<p class="font-body-md text-body-md text-on-surface font-medium tabular-nums">SCBLHKHHXXX</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">汇款附言模板</p>
+<p class="font-body-md text-body-md text-on-surface font-medium bg-surface-container-low px-2.5 py-1 rounded border border-outline-variant/60 inline-block">[申请编号] [投资者姓名/机构名]</p>
+</div>
+</div>
+</section>
+</main>
+<!-- 页脚 -->
+<footer class="border-t border-outline-variant bg-surface px-8 py-4 mt-auto">
+<div class="max-w-[1220px] mx-auto flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>© 2025 Hong Kong Private Equity Fund Management. All rights reserved.</span>
+<div class="flex items-center gap-6">
+<a class="hover:text-primary transition-colors" href="#">SFC Compliance</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">IT Security</a>
+</div>
+</div>
+</footer>
+</div>
+<!-- 状态变更确认弹窗 -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/40 backdrop-blur-[1px]" id="statusModal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl w-full max-w-md p-6 space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error text-[22px]">warning</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">确认变更基金状态</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            暂停或关闭 <span class="font-medium text-on-surface">大湾区稳健增长私募基金 SPC</span> 将立即影响前端投资者的申购与赎回申请提交。此操作需记录审计日志。
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="min-h-[44px] px-4 rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg transition-colors" onclick="closeStatusModal()" type="button">
+          取消
+        </button>
+<button class="min-h-[44px] px-4 rounded-lg bg-error hover:bg-on-error-container text-on-error font-label-lg text-label-lg transition-colors" onclick="closeStatusModal()" type="button">
+          确认变更
+        </button>
+</div>
+</div>
+</div>
+<script>
+    function openStatusModal() {
+      const modal = document.getElementById('statusModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeStatusModal() {
+      const modal = document.getElementById('statusModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body></html>

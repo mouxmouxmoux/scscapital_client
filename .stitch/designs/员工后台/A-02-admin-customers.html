@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>A-02 客户管理列表页 - 私募基金后台</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d8dadc",
+            "on-secondary-container": "#7a5c2b",
+            "tertiary-container": "#002a17",
+            "on-background": "#191c1e",
+            "on-secondary-fixed": "#281800",
+            "tertiary": "#001207",
+            "on-surface": "#191c1e",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#9bf5c1",
+            "on-primary": "#ffffff",
+            "secondary-fixed-dim": "#e8c086",
+            "on-tertiary-container": "#419b6d",
+            "inverse-on-surface": "#eff1f3",
+            "error-container": "#ffdad6",
+            "outline": "#74777d",
+            "secondary": "#775928",
+            "background": "#f8f9fb",
+            "surface-container-low": "#f2f4f6",
+            "surface": "#f8f9fb",
+            "surface-bright": "#f8f9fb",
+            "surface-container": "#eceef0",
+            "on-tertiary": "#ffffff",
+            "primary": "#000f1d",
+            "on-tertiary-fixed": "#002111",
+            "inverse-primary": "#b3c9e0",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#ffd79b",
+            "surface-container-high": "#e6e8ea",
+            "surface-tint": "#4c6075",
+            "on-surface-variant": "#43474c",
+            "on-primary-fixed": "#061d2f",
+            "primary-fixed": "#cfe5fd",
+            "on-secondary-fixed-variant": "#5d4213",
+            "primary-container": "#0f2537",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#ffdeae",
+            "surface-variant": "#e0e3e5",
+            "on-primary-container": "#788da3",
+            "surface-container-highest": "#e0e3e5",
+            "on-error": "#ffffff",
+            "on-primary-fixed-variant": "#34495c",
+            "primary-fixed-dim": "#b3c9e0",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "error": "#ba1a1a",
+            "outline-variant": "#c3c7cd",
+            "on-tertiary-fixed-variant": "#005232"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "margin": "1rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "body-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-lg": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex">
+<!-- Left Fixed Sidebar (220px width, full height) -->
+<aside class="w-[220px] shrink-0 bg-surface-container-lowest border-r border-outline-variant/60 flex flex-col min-h-screen fixed left-0 top-0 bottom-0 z-20">
+<!-- Brand Header -->
+<div class="h-16 px-5 flex items-center border-b border-outline-variant/60">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-size: 18px;">account_balance</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">私募基金后台</span>
+</div>
+</div>
+<!-- 6 Business-Object Navigation Items -->
+<nav aria-label="主导航" class="flex-1 px-3 py-5 space-y-1">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">pie_chart</span>
+<span>基金</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>客户</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">add_card</span>
+<span>申购</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">currency_exchange</span>
+<span>赎回</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>份额</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span>NAV</span>
+</a>
+</nav>
+<!-- Subtle Institutional Footer Tag -->
+<div class="px-5 py-4 border-t border-outline-variant/60">
+<p class="font-label-sm text-label-sm text-on-surface-variant">HK PE Lifecycle v2.4</p>
+</div>
+</aside>
+<!-- Main Content Area (right of sidebar) -->
+<div class="flex-1 ml-[220px] flex flex-col min-h-screen min-w-0">
+<!-- Top Breadcrumb & Role Bar -->
+<header class="h-16 bg-surface-container-lowest border-b border-outline-variant/60 px-8 flex items-center justify-between sticky top-0 z-10">
+<!-- Left Breadcrumb -->
+<div class="flex items-center gap-2 font-body-md text-body-md">
+<span class="text-on-surface-variant">客户管理</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-semibold">客户列表</span>
+</div>
+<!-- Right Operator Identity -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2.5">
+<span class="font-body-md text-body-md text-on-surface font-medium">张伟明</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-surface-container-low border border-outline-variant/60 font-label-md text-label-md text-primary-container">
+            L3 关键结果维护
+          </span>
+</div>
+<div class="h-4 w-px bg-outline-variant/60"></div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant/80 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md text-label-md transition-colors duration-150" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">logout</span>
+<span>安全登出</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 p-8 max-w-[1220px] w-full mx-auto space-y-5">
+<!-- Filter & Sort Toolbar -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+<!-- 准入状态下拉 -->
+<div class="md:col-span-3 space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="filter-status">准入状态</label>
+<select class="w-full h-[40px] px-3 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="filter-status">
+<option value="">全部</option>
+<option value="待确认">待确认</option>
+<option value="已准入">已准入</option>
+<option value="未通过">未通过</option>
+<option value="暂停">暂停</option>
+<option value="失效">失效</option>
+</select>
+</div>
+<!-- 客户类型 -->
+<div class="md:col-span-3 space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="filter-type">客户类型</label>
+<select class="w-full h-[40px] px-3 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="filter-type">
+<option value="">全部</option>
+<option value="个人">个人</option>
+<option value="机构">机构</option>
+</select>
+</div>
+<!-- 关键词搜索 -->
+<div class="md:col-span-6 space-y-1.5">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="filter-keyword">关键词搜索</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" style="font-size: 18px;">search</span>
+<input class="w-full h-[40px] pl-9 pr-3 rounded-lg border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="filter-keyword" placeholder="姓名 / 机构名 / 邮箱" type="text"/>
+</div>
+</div>
+</div>
+<!-- Default Sort Indicator & Reset Button -->
+<div class="pt-3 border-t border-outline-variant/40 flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container" style="font-size: 16px;">sort</span>
+<span>默认排序：资料最近更新时间倒序 (HKT)</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline-variant/80 bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md text-label-md transition-colors duration-150" id="reset-filters" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">restart_alt</span>
+<span>重置筛选</span>
+</button>
+</div>
+</section>
+<!-- Institutional Data Table -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/60">
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant font-semibold">客户名称</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant font-semibold">客户类型</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant font-semibold">准入状态</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant font-semibold">资料最近更新时间 (HKT)</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant font-semibold">状态更新时间 (HKT)</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant font-semibold text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50 font-body-md text-body-md" id="client-table-body">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150" data-name="鼎盛资本控股有限公司" data-status="待确认" data-type="机构">
+<td class="py-4 px-5 font-medium text-on-surface">鼎盛资本控股有限公司</td>
+<td class="py-4 px-4 text-on-surface-variant">机构</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-secondary-fixed text-on-secondary-fixed-variant">
+                    待确认
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant tabular-nums">2026-12-10 16:15 HKT</td>
+<td class="py-4 px-4 text-on-surface-variant tabular-nums">2026-12-10 16:15 HKT</td>
+<td class="py-4 px-5 text-right">
+<a class="font-label-lg text-label-lg text-primary-container hover:underline" href="#">查看与维护</a>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150" data-name="林嘉欣" data-status="待确认" data-type="个人">
+<td class="py-4 px-5 font-medium text-on-surface">林嘉欣</td>
+<td class="py-4 px-4 text-on-surface-variant">个人</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-secondary-fixed text-on-secondary-fixed-variant">
+                    待确认
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant tabular-nums">2026-12-10 14:40 HKT</td>
+<td class="py-4 px-4 text-on-surface-variant tabular-nums">2026-12-09 11:00 HKT</td>
+<td class="py-4 px-5 text-right">
+<a class="font-label-lg text-label-lg text-primary-container hover:underline" href="#">查看与维护</a>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150" data-name="陈志明" data-status="已准入" data-type="个人">
+<td class="py-4 px-5 font-medium text-on-surface">陈志明</td>
+<td class="py-4 px-4 text-on-surface-variant">个人</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                    已准入
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant tabular-nums">2026-12-08 14:20 HKT</td>
+<td class="py-4 px-4 text-on-surface-variant tabular-nums">2026-12-09 10:05 HKT</td>
+<td class="py-4 px-5 text-right">
+<a class="font-label-lg text-label-lg text-primary-container hover:underline" href="#">查看与维护</a>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150" data-name="星海家族办公室" data-status="未通过" data-type="机构">
+<td class="py-4 px-5 font-medium text-on-surface">星海家族办公室</td>
+<td class="py-4 px-4 text-on-surface-variant">机构</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-error-container text-on-error-container">
+                    未通过
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant tabular-nums">2026-12-05 18:10 HKT</td>
+<td class="py-4 px-4 text-on-surface-variant tabular-nums">2026-12-06 09:30 HKT</td>
+<td class="py-4 px-5 text-right">
+<a class="font-label-lg text-label-lg text-primary-container hover:underline" href="#">查看与维护</a>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors duration-150" data-name="王立德" data-status="暂停" data-type="个人">
+<td class="py-4 px-5 font-medium text-on-surface">王立德</td>
+<td class="py-4 px-4 text-on-surface-variant">个人</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-surface-container-high text-on-surface-variant">
+                    暂停
+                  </span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant tabular-nums">2026-11-20 10:00 HKT</td>
+<td class="py-4 px-4 text-on-surface-variant tabular-nums">2026-12-01 15:00 HKT</td>
+<td class="py-4 px-5 text-right">
+<a class="font-label-lg text-label-lg text-primary-container hover:underline" href="#">查看与维护</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden py-12 text-center" id="empty-state">
+<p class="font-body-md text-body-md text-on-surface-variant">暂无符合筛选条件的客户记录</p>
+</div>
+<!-- Pagination Footer -->
+<div class="px-5 py-3.5 border-t border-outline-variant/60 bg-surface-container-lowest flex items-center justify-end">
+<div class="flex items-center gap-4 font-label-md text-label-md text-on-surface-variant tabular-nums">
+<span id="record-count">共 5 条记录，第 1 / 1 页</span>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg border border-outline-variant/60 flex items-center justify-center text-outline-variant cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-medium" type="button">
+                1
+              </button>
+<button class="w-8 h-8 rounded-lg border border-outline-variant/60 flex items-center justify-center text-outline-variant cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    (function () {
+      const statusSelect = document.getElementById('filter-status');
+      const typeSelect = document.getElementById('filter-type');
+      const keywordInput = document.getElementById('filter-keyword');
+      const resetBtn = document.getElementById('reset-filters');
+      const tbody = document.getElementById('client-table-body');
+      const emptyState = document.getElementById('empty-state');
+      const recordCount = document.getElementById('record-count');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+
+      function applyFilters() {
+        const statusVal = statusSelect.value;
+        const typeVal = typeSelect.value;
+        const keywordVal = keywordInput.value.trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+          const rowStatus = row.getAttribute('data-status');
+          const rowType = row.getAttribute('data-type');
+          const rowName = row.getAttribute('data-name').toLowerCase();
+
+          const matchStatus = !statusVal || rowStatus === statusVal;
+          const matchType = !typeVal || rowType === typeVal;
+          const matchKeyword = !keywordVal || rowName.includes(keywordVal);
+
+          if (matchStatus && matchType && matchKeyword) {
+            row.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+
+        recordCount.textContent = `共 ${visibleCount} 条记录，第 1 / 1 页`;
+      }
+
+      statusSelect.addEventListener('change', applyFilters);
+      typeSelect.addEventListener('change', applyFilters);
+      keywordInput.addEventListener('input', applyFilters);
+
+      resetBtn.addEventListener('click', () => {
+        statusSelect.value = '';
+        typeSelect.value = '';
+        keywordInput.value = '';
+        applyFilters();
+      });
+    })();
+  </script>
+</body></html>

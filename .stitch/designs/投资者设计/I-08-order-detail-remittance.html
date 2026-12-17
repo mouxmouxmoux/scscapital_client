@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>申购申请详情</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#43474c",
+            "secondary-container": "#ffd79b",
+            "surface-container-highest": "#e0e3e5",
+            "secondary-fixed-dim": "#e8c086",
+            "on-primary": "#ffffff",
+            "surface-variant": "#e0e3e5",
+            "background": "#f8f9fb",
+            "surface": "#f8f9fb",
+            "on-surface": "#191c1e",
+            "on-tertiary-fixed": "#002111",
+            "on-secondary-container": "#7a5c2b",
+            "on-background": "#191c1e",
+            "on-primary-fixed-variant": "#34495c",
+            "inverse-primary": "#b3c9e0",
+            "on-tertiary-container": "#419b6d",
+            "inverse-on-surface": "#eff1f3",
+            "on-error-container": "#93000a",
+            "inverse-surface": "#2d3133",
+            "on-tertiary-fixed-variant": "#005232",
+            "secondary-fixed": "#ffdeae",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary-fixed-variant": "#5d4213",
+            "tertiary-fixed": "#9bf5c1",
+            "error-container": "#ffdad6",
+            "surface-container": "#eceef0",
+            "error": "#ba1a1a",
+            "primary": "#000f1d",
+            "surface-dim": "#d8dadc",
+            "surface-container-high": "#e6e8ea",
+            "on-primary-container": "#788da3",
+            "primary-container": "#0f2537",
+            "tertiary": "#001207",
+            "on-primary-fixed": "#061d2f",
+            "primary-fixed-dim": "#b3c9e0",
+            "tertiary-container": "#002a17",
+            "outline-variant": "#c3c7cd",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "surface-bright": "#f8f9fb",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#281800",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#cfe5fd",
+            "surface-tint": "#4c6075",
+            "secondary": "#775928",
+            "outline": "#74777d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "display-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-lg": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-lg-mobile": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "display-lg-mobile": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-md": ["Inter", "Noto Sans SC", "sans-serif"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- 375px Mobile WeChat H5 Container -->
+<div class="mx-auto max-w-[375px] min-h-screen bg-background flex flex-col relative pb-8">
+<!-- 1. Light Native Top Bar (TopAppBar) -->
+<header class="sticky top-0 z-50 flex items-center justify-between w-full px-margin h-14 bg-surface-container-lowest dark:bg-inverse-surface">
+<button aria-label="返回" class="w-9 h-9 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface dark:text-inverse-on-surface absolute left-1/2 -translate-x-1/2 whitespace-nowrap">
+        申购申请详情
+      </h1>
+<!-- WeChat Capsule Button (··· | ⊙) -->
+<div class="flex items-center h-8 px-2.5 rounded-full border border-outline-variant/60 bg-surface-container-lowest/90 gap-2">
+<button aria-label="更多" class="flex items-center justify-center text-on-surface hover:opacity-70 active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+<span class="w-[1px] h-3.5 bg-outline-variant/70"></span>
+<button aria-label="关闭小程序" class="flex items-center justify-center text-on-surface hover:opacity-70 active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">radio_button_checked</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 pt-3 space-y-3">
+<!-- 2. V2.1 5-Node Status Progress & Guidance Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 space-y-4">
+<div class="flex items-start justify-between gap-2">
+<h2 class="font-body-lg text-body-lg font-semibold text-on-surface leading-snug">
+            水单已收到，等待机构核对到账
+          </h2>
+<span class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">
+            待资金核对
+          </span>
+</div>
+<!-- Horizontal 5-Node Compact Stepper -->
+<div class="pt-1 pb-1">
+<div class="relative flex items-start justify-between">
+<!-- Connector Line Background -->
+<div class="absolute top-3 left-[10%] right-[10%] h-[2px] bg-surface-container-highest z-0"></div>
+<!-- Active Progress Line (Nodes 1 to 4) -->
+<div class="absolute top-3 left-[10%] w-[60%] h-[2px] bg-primary-container z-0"></div>
+<!-- Node 1: 已提交 (Done) -->
+<div class="relative z-10 flex flex-col items-center w-1/5">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="mt-1.5 font-label-sm text-label-sm text-on-surface text-center leading-tight">已提交</span>
+</div>
+<!-- Node 2: 待签署 (Done) -->
+<div class="relative z-10 flex flex-col items-center w-1/5">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="mt-1.5 font-label-sm text-label-sm text-on-surface text-center leading-tight">待签署</span>
+</div>
+<!-- Node 3: 待资金结果 (Done) -->
+<div class="relative z-10 flex flex-col items-center w-1/5">
+<div class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="mt-1.5 font-label-sm text-label-sm text-on-surface text-center leading-tight">待资金结果</span>
+</div>
+<!-- Node 4: 待资金核对 (Active) -->
+<div class="relative z-10 flex flex-col items-center w-1/5">
+<div class="w-6 h-6 rounded-full bg-secondary text-on-secondary ring-4 ring-secondary-fixed flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-on-secondary"></span>
+</div>
+<span class="mt-1.5 font-label-sm text-label-sm text-secondary font-bold text-center leading-tight">待资金核对</span>
+</div>
+<!-- Node 5: 已确认 (Pending) -->
+<div class="relative z-10 flex flex-col items-center w-1/5">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+</div>
+<span class="mt-1.5 font-label-sm text-label-sm text-on-surface-variant text-center leading-tight">已确认</span>
+</div>
+</div>
+</div>
+<!-- Concise Note -->
+<div class="bg-surface-container-low rounded-lg p-3 flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-primary-fixed-variant mt-0.5 shrink-0">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            机构已审核归档您的 DocuSign 签署合同，正在线下核对同名银行到账情况（无银行直连自动扣款）。
+          </p>
+</div>
+</section>
+<!-- 3. Remittance Transfer Slip Upload & List Card (V2.1 Core New Feature) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 space-y-3">
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">
+            已上传转账水单（2 份）
+          </h3>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all duration-150" onclick="openUploadSheet()" type="button">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span>追加上传水单</span>
+</button>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<!-- File Row 1 -->
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/50 text-on-primary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">image</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md font-medium text-on-surface truncate">
+                  HSBC_汇款水单_第1笔.jpg <span class="text-on-surface-variant font-normal">(1.2 MB)</span>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+                  2026-12-17 10:15 HKT
+                </p>
+</div>
+</div>
+<button class="shrink-0 px-2.5 py-1 rounded-lg border border-outline-variant/60 text-on-primary-fixed-variant font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-150" onclick="showToast('正在打开水单预览...')" type="button">
+              预览
+            </button>
+</div>
+<!-- File Row 2 -->
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-error-container/50 text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md font-medium text-on-surface truncate">
+                  HSBC_汇款水单_第2笔.pdf <span class="text-on-surface-variant font-normal">(680 KB)</span>
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+                  2026-12-17 10:42 HKT
+                </p>
+</div>
+</div>
+<button class="shrink-0 px-2.5 py-1 rounded-lg border border-outline-variant/60 text-on-primary-fixed-variant font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-150" onclick="showToast('正在打开水单预览...')" type="button">
+              预览
+            </button>
+</div>
+</div>
+</section>
+<!-- 4. Collapsible Fund Remittance Instructions Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4">
+<button class="w-full flex items-center justify-between text-left group" onclick="toggleRemittance()" type="button">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-primary-fixed-variant">account_balance</span>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">
+              基金申购汇款指引
+            </h3>
+</div>
+<span class="font-label-md text-label-md text-on-primary-fixed-variant" id="remittance-toggle-text">
+            收起 ▲
+          </span>
+</button>
+<div class="mt-3 pt-3 border-t border-outline-variant/30 space-y-2.5" id="remittance-content">
+<!-- Row 1 -->
+<div class="flex items-center justify-between gap-2">
+<div class="min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface-variant">收款账户名</p>
+<p class="font-body-md text-body-md font-medium text-on-surface truncate">GBA Growth Private Fund SPC</p>
+</div>
+<button class="shrink-0 px-2.5 py-1 rounded-lg bg-surface-container-low text-on-primary-fixed-variant font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-150" onclick="copyText('GBA Growth Private Fund SPC')" type="button">
+              复制
+            </button>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center justify-between gap-2">
+<div class="min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface-variant">收款银行</p>
+<p class="font-body-md text-body-md font-medium text-on-surface truncate">Standard Chartered Bank (HK)</p>
+</div>
+<button class="shrink-0 px-2.5 py-1 rounded-lg bg-surface-container-low text-on-primary-fixed-variant font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-150" onclick="copyText('Standard Chartered Bank (HK)')" type="button">
+              复制
+            </button>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center justify-between gap-2">
+<div class="min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface-variant">收款账号 (USD)</p>
+<p class="font-body-md text-body-md font-medium text-on-surface tabular-nums">447-109-8821-01</p>
+</div>
+<button class="shrink-0 px-2.5 py-1 rounded-lg bg-surface-container-low text-on-primary-fixed-variant font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-150" onclick="copyText('447-109-8821-01')" type="button">
+              复制
+            </button>
+</div>
+<!-- Row 4 -->
+<div class="flex items-center justify-between gap-2">
+<div class="min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface-variant">SWIFT 代码</p>
+<p class="font-body-md text-body-md font-medium text-on-surface tabular-nums">SCBLHKHHXXX</p>
+</div>
+<button class="shrink-0 px-2.5 py-1 rounded-lg bg-surface-container-low text-on-primary-fixed-variant font-label-md text-label-md hover:bg-surface-container active:scale-95 transition-all duration-150" onclick="copyText('SCBLHKHHXXX')" type="button">
+              复制
+            </button>
+</div>
+<!-- Row 5 -->
+<div class="flex items-center justify-between gap-2 bg-secondary-fixed/35 rounded-lg p-2.5">
+<div class="min-w-0">
+<p class="font-body-sm text-body-sm text-on-secondary-fixed-variant font-medium">汇款附言 (必填)</p>
+<p class="font-body-md text-body-md font-semibold text-on-secondary-fixed tabular-nums">SUB-20261217-0089 CHEN ZM</p>
+</div>
+<button class="shrink-0 px-2.5 py-1 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all duration-150" onclick="copyText('SUB-20261217-0089 CHEN ZM')" type="button">
+              复制
+            </button>
+</div>
+</div>
+</section>
+<!-- 5. Application Details & Archived Signed Contract Card (WeUI Cells, tabular-nums) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 overflow-hidden">
+<div class="divide-y divide-outline-variant/30 px-4">
+<div class="py-3 flex items-center justify-between gap-3">
+<span class="font-body-md text-body-md text-on-surface-variant shrink-0">申请编号</span>
+<span class="font-body-md text-body-md font-medium text-on-surface tabular-nums text-right">SUB-20261217-0089</span>
+</div>
+<div class="py-3 flex items-start justify-between gap-3">
+<span class="font-body-md text-body-md text-on-surface-variant shrink-0">目标基金</span>
+<span class="font-body-md text-body-md font-medium text-on-surface text-right">大湾区稳健增长私募基金 SPC · A类 (USD)</span>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<span class="font-body-md text-body-md text-on-surface-variant shrink-0">申请金额</span>
+<span class="font-body-lg text-body-lg font-semibold text-primary-container tabular-nums text-right">USD 250,000.00</span>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<span class="font-body-md text-body-md text-on-surface-variant shrink-0">提交时间</span>
+<span class="font-body-md text-body-md text-on-surface tabular-nums text-right">2026-12-16 14:30 HKT</span>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<span class="font-body-md text-body-md text-on-surface-variant shrink-0">已归档签署合同</span>
+<button class="text-right font-body-md text-body-md font-medium text-on-primary-fixed-variant hover:underline active:scale-95 transition-all duration-150" onclick="showToast('正在加载 DocuSign 临时安全预览...')" type="button">
+              《基金认购协议_DocuSign已归档.pdf》 <span class="whitespace-nowrap">临时安全预览 &gt;</span>
+</button>
+</div>
+</div>
+<!-- Bottom Muted Notice (No self-withdraw button) -->
+<div class="bg-surface-container-low px-4 py-3 border-t border-outline-variant/30">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            申请已进入签署/资金处理阶段，不支持自助撤回；如需协助请联系机构服务人员：<a class="text-on-primary-fixed-variant font-medium tabular-nums underline underline-offset-2" href="tel:+85228886600">+852 2888 6600</a>。
+          </p>
+</div>
+</section>
+</main>
+<!-- WeChat ActionSheet for "+ 追加上传水单" -->
+<div class="fixed inset-0 z-50 hidden items-end justify-center bg-primary/40 backdrop-blur-[1px]" id="upload-sheet">
+<div class="w-full max-w-[375px] bg-surface-container-lowest rounded-t-xl overflow-hidden shadow-xl">
+<div class="px-4 py-3 text-center border-b border-outline-variant/30">
+<p class="font-body-sm text-body-sm text-on-surface-variant">选择转账水单上传方式（支持多笔拆分汇款）</p>
+</div>
+<div class="divide-y divide-outline-variant/30">
+<button class="w-full py-3.5 text-center font-body-lg text-body-lg text-on-surface hover:bg-surface-container active:bg-surface-container-high" onclick="selectUpload('拍照')" type="button">
+            拍照
+          </button>
+<button class="w-full py-3.5 text-center font-body-lg text-body-lg text-on-surface hover:bg-surface-container active:bg-surface-container-high" onclick="selectUpload('从手机相册选择')" type="button">
+            从手机相册选择
+          </button>
+<button class="w-full py-3.5 text-center font-body-lg text-body-lg text-on-surface hover:bg-surface-container active:bg-surface-container-high" onclick="selectUpload('从微信聊天文件选择')" type="button">
+            从微信聊天文件选择
+          </button>
+</div>
+<div class="h-2 bg-surface-container"></div>
+<button class="w-full py-3.5 text-center font-body-lg text-body-lg font-medium text-on-surface-variant hover:bg-surface-container" onclick="closeUploadSheet()" type="button">
+          取消
+        </button>
+</div>
+</div>
+<!-- Lightweight Toast -->
+<div class="fixed bottom-12 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-lg bg-inverse-surface text-inverse-on-surface font-body-sm text-body-sm shadow-lg whitespace-nowrap" id="toast">
+</div>
+</div>
+<script>
+    function toggleRemittance() {
+      const content = document.getElementById('remittance-content');
+      const toggleText = document.getElementById('remittance-toggle-text');
+      const isHidden = content.classList.toggle('hidden');
+      toggleText.textContent = isHidden ? '展开 ▼' : '收起 ▲';
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast('已复制：' + text);
+    }
+
+    function openUploadSheet() {
+      const sheet = document.getElementById('upload-sheet');
+      sheet.classList.remove('hidden');
+      sheet.classList.add('flex');
+    }
+
+    function closeUploadSheet() {
+      const sheet = document.getElementById('upload-sheet');
+      sheet.classList.add('hidden');
+      sheet.classList.remove('flex');
+    }
+
+    function selectUpload(source) {
+      closeUploadSheet();
+      showToast('已选择：' + source);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2000);
+    }
+  </script>
+</body></html>

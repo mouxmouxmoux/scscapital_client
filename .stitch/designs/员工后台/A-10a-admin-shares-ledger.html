@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>A-10a 份额管理页 - 香港私募基金投资者生命周期管理系统</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#f8f9fb",
+            "background": "#f8f9fb",
+            "on-surface": "#191c1e",
+            "on-tertiary-fixed": "#002111",
+            "on-primary-container": "#788da3",
+            "secondary-fixed": "#ffdeae",
+            "on-error": "#ffffff",
+            "surface-container": "#eceef0",
+            "surface-tint": "#4c6075",
+            "tertiary-container": "#002a17",
+            "inverse-primary": "#b3c9e0",
+            "outline-variant": "#c3c7cd",
+            "on-secondary-fixed": "#281800",
+            "error-container": "#ffdad6",
+            "primary-fixed-dim": "#b3c9e0",
+            "inverse-on-surface": "#eff1f3",
+            "secondary": "#775928",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#e6e8ea",
+            "on-secondary": "#ffffff",
+            "surface": "#f8f9fb",
+            "on-secondary-container": "#7a5c2b",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "surface-container-lowest": "#ffffff",
+            "tertiary": "#001207",
+            "primary-fixed": "#cfe5fd",
+            "surface-variant": "#e0e3e5",
+            "inverse-surface": "#2d3133",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "primary-container": "#0f2537",
+            "outline": "#74777d",
+            "on-primary-fixed": "#061d2f",
+            "on-secondary-fixed-variant": "#5d4213",
+            "primary": "#000f1d",
+            "surface-container-low": "#f2f4f6",
+            "surface-container-highest": "#e0e3e5",
+            "on-tertiary-fixed-variant": "#005232",
+            "secondary-container": "#ffd79b",
+            "tertiary-fixed": "#9bf5c1",
+            "on-background": "#191c1e",
+            "on-surface-variant": "#43474c",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#419b6d",
+            "on-primary-fixed-variant": "#34495c",
+            "secondary-fixed-dim": "#e8c086",
+            "surface-dim": "#d8dadc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "0.75rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "body-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-lg": ["Inter", "Noto Sans SC", "sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex overflow-x-hidden">
+<!-- 左侧固定导航栏 (220px) -->
+<aside class="w-[220px] shrink-0 bg-primary-container text-on-primary flex flex-col justify-between min-h-screen sticky top-0 z-20">
+<div>
+<!-- 顶部品牌标识 -->
+<div class="px-5 py-5 flex items-center gap-2.5 border-b border-on-primary-fixed-variant/30">
+<div class="w-8 h-8 rounded bg-on-primary/10 flex items-center justify-center text-inverse-primary">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">私募基金后台</span>
+</div>
+<!-- 6个导航菜单项 -->
+<nav class="px-3 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-inverse-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">pie_chart</span>
+<span>基金</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-inverse-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>客户</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-inverse-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span>申购</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-inverse-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">remove_circle</span>
+<span>赎回</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-on-primary/15 text-on-primary font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span>份额</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-inverse-primary/80 hover:bg-on-primary/10 hover:text-on-primary transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>NAV</span>
+</a>
+</nav>
+</div>
+<!-- 底部版本标识 -->
+<div class="px-5 py-4 border-t border-on-primary-fixed-variant/30">
+<p class="font-label-sm text-label-sm text-on-primary-container">HK PE Lifecycle v2.4</p>
+</div>
+</aside>
+<!-- 右侧主区域 -->
+<div class="flex-1 flex flex-col min-w-0 relative">
+<!-- 顶部面包屑与角色栏 -->
+<header class="h-14 bg-surface-container-lowest border-b border-outline-variant/60 px-6 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-2 font-label-lg text-label-lg">
+<span class="text-on-surface-variant">份额管理</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface font-semibold">全量份额变动流水</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant/50">
+<span class="material-symbols-outlined text-surface-tint">verified_user</span>
+<span class="font-label-md text-label-md text-on-surface">张伟明 · L3 关键结果维护</span>
+</div>
+<button class="h-9 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors flex items-center gap-1.5 font-label-md text-label-md" type="button">
+<span class="material-symbols-outlined">logout</span>
+<span>安全登出</span>
+</button>
+</div>
+</header>
+<!-- 主内容区 -->
+<main class="flex-1 p-6 space-y-5">
+<!-- 筛选工具栏 -->
+<section class="bg-surface-container-lowest border border-outline-variant/70 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-wrap items-center gap-3">
+<!-- 投资者搜索框 -->
+<div class="relative w-56">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-[44px] pl-9 pr-3 rounded border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" placeholder="搜索投资者姓名 / 编号" type="text"/>
+</div>
+<!-- 基金/份额类别下拉框 -->
+<select class="h-[44px] px-3 pr-8 rounded border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<option value="">全部基金与份额类别</option>
+<option value="gba-a">大湾区稳健增长 · A类</option>
+<option value="ap-i">亚太绝对收益 · I类</option>
+</select>
+<!-- 变动类型下拉框 -->
+<select class="h-[44px] px-3 pr-8 rounded border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<option value="">全部</option>
+<option value="sub">申购确认</option>
+<option value="red">赎回确认</option>
+<option value="div">分红再投</option>
+<option value="forced">强制赎回</option>
+<option value="adj">差错冲正</option>
+</select>
+</div>
+<!-- 右侧 L3 主操作按钮 -->
+<button class="h-[44px] px-4 rounded bg-primary-container text-on-primary hover:bg-primary transition-colors flex items-center gap-2 font-label-lg text-label-lg shrink-0" id="openDrawerBtn" type="button">
+<span class="material-symbols-outlined">add</span>
+<span>手工录入份额变动 / 冲正</span>
+</button>
+</section>
+<!-- 全量份额流水台账表格 -->
+<section class="bg-surface-container-lowest border border-outline-variant/70 rounded-lg overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/70 font-label-md text-label-md text-on-surface-variant">
+<th class="py-3 px-4 font-medium whitespace-nowrap">流水编号</th>
+<th class="py-3 px-4 font-medium whitespace-nowrap">投资者</th>
+<th class="py-3 px-4 font-medium whitespace-nowrap">基金与类别</th>
+<th class="py-3 px-4 font-medium whitespace-nowrap">变动类型</th>
+<th class="py-3 px-4 font-medium text-right whitespace-nowrap">变动份额</th>
+<th class="py-3 px-4 font-medium text-right whitespace-nowrap">变动后持仓</th>
+<th class="py-3 px-4 font-medium whitespace-nowrap">源交易编号</th>
+<th class="py-3 px-4 font-medium whitespace-nowrap">生效日期 (HKT)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50 font-body-md text-body-md">
+<!-- 第1行 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 tabular-nums font-medium text-on-surface whitespace-nowrap">SHR-20261118-0102</td>
+<td class="py-3.5 px-4 text-on-surface whitespace-nowrap">陈志明</td>
+<td class="py-3.5 px-4 text-on-surface-variant whitespace-nowrap">大湾区稳健增长 · A类</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-md text-label-md">申购确认</span>
+</td>
+<td class="py-3.5 px-4 text-right tabular-nums font-medium text-on-tertiary-fixed-variant whitespace-nowrap">+12,500.0000</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-on-surface whitespace-nowrap">12,500.0000</td>
+<td class="py-3.5 px-4 tabular-nums text-on-surface-variant whitespace-nowrap">SUB-20261115-0042</td>
+<td class="py-3.5 px-4 tabular-nums text-on-surface-variant whitespace-nowrap">2026-11-18 HKT</td>
+</tr>
+<!-- 第2行 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 tabular-nums font-medium text-on-surface whitespace-nowrap">SHR-20260925-0088</td>
+<td class="py-3.5 px-4 text-on-surface whitespace-nowrap">陈志明</td>
+<td class="py-3.5 px-4 text-on-surface-variant whitespace-nowrap">亚太绝对收益 · I类</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-md text-label-md">赎回确认</span>
+</td>
+<td class="py-3.5 px-4 text-right tabular-nums font-medium text-error whitespace-nowrap">-2,500.0000</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-on-surface whitespace-nowrap">8,000.0000</td>
+<td class="py-3.5 px-4 tabular-nums text-on-surface-variant whitespace-nowrap">RED-20260920-0018</td>
+<td class="py-3.5 px-4 tabular-nums text-on-surface-variant whitespace-nowrap">2026-09-25 HKT</td>
+</tr>
+<!-- 第3行 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-3.5 px-4 tabular-nums font-medium text-on-surface whitespace-nowrap">SHR-20260831-0061</td>
+<td class="py-3.5 px-4 text-on-surface whitespace-nowrap">鼎盛资本控股</td>
+<td class="py-3.5 px-4 text-on-surface-variant whitespace-nowrap">亚太绝对收益 · I类</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-md text-label-md">分红再投</span>
+</td>
+<td class="py-3.5 px-4 text-right tabular-nums font-medium text-on-tertiary-fixed-variant whitespace-nowrap">+312.4500</td>
+<td class="py-3.5 px-4 text-right tabular-nums text-on-surface whitespace-nowrap">15,312.4500</td>
+<td class="py-3.5 px-4 text-on-surface-variant whitespace-nowrap">手工录入</td>
+<td class="py-3.5 px-4 tabular-nums text-on-surface-variant whitespace-nowrap">2026-08-31 HKT</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- 表格底部注释 -->
+<div class="px-4 py-3 bg-surface-container-low/50 border-t border-outline-variant/60 flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-outline" style="font-size: 16px;">lock</span>
+<span>全量流水永久留痕，禁止物理删除或无痕覆盖。</span>
+</div>
+</section>
+</main>
+<!-- 半透明遮罩层 (覆盖主内容区) -->
+<div class="fixed inset-0 bg-primary/25 z-30 transition-opacity duration-200" id="drawerBackdrop"></div>
+<!-- 右侧滑出抽屉 (480px) -->
+<aside class="fixed top-0 right-0 h-screen w-[480px] max-w-full bg-surface-container-lowest border-l border-outline-variant shadow-2xl z-40 flex flex-col justify-between transition-transform duration-200" id="l3Drawer">
+<!-- 抽屉头部 -->
+<div class="px-6 py-4 border-b border-outline-variant/70 flex items-center justify-between shrink-0">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">手工录入份额变动 / 差错冲正（仅限 L3）</h2>
+<button aria-label="关闭" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" id="closeDrawerBtn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- 抽屉表单内容 -->
+<form class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+<!-- 选择投资者与基金类别 -->
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface">选择投资者与基金类别</label>
+<select class="w-full h-[44px] px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<option selected="">陈志明 · 大湾区稳健增长 SPC · A类 (USD)</option>
+<option>陈志明 · 亚太绝对收益 · I类 (USD)</option>
+<option>鼎盛资本控股 · 亚太绝对收益 · I类 (USD)</option>
+</select>
+</div>
+<!-- 自动展示的当前持仓预览框 -->
+<div class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/70 flex items-center justify-between gap-2">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">当前已确认持仓</div>
+<div class="font-body-lg text-body-lg font-medium text-on-surface tabular-nums mt-0.5">12,500.0000 份</div>
+</div>
+<span class="material-symbols-outlined text-outline">arrow_forward</span>
+<div class="text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant">预计变动后持仓</div>
+<div class="font-body-lg text-body-lg font-semibold text-primary-container tabular-nums mt-0.5 bg-primary-fixed/60 px-2 py-0.5 rounded" id="projectedBalance">12,650.2500 份</div>
+</div>
+</div>
+<!-- 变动类型 -->
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface">变动类型</label>
+<select class="w-full h-[44px] px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<option selected="">分红再投</option>
+<option>强制赎回</option>
+<option>差错冲正</option>
+</select>
+</div>
+<!-- 变动份额 & 生效日期 -->
+<div class="grid grid-cols-2 gap-3">
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface">变动份额 (支持正负)</label>
+<input class="w-full h-[44px] px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface tabular-nums focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="deltaInput" type="text" value="+150.2500"/>
+</div>
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface">生效日期 (HKT)</label>
+<input class="w-full h-[44px] px-3 rounded border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface tabular-nums focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="date" value="2026-12-10"/>
+</div>
+</div>
+<!-- 业务依据说明 -->
+<div class="space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface">
+            业务依据说明 <span class="text-error">*</span>
+</label>
+<textarea class="w-full p-3 rounded border border-outline-variant bg-surface-container-lowest font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container resize-none" required="" rows="3">2026 Q4 基金现金分红转再投资份额配发，依据复核单 #DIV-2026-04</textarea>
+</div>
+</form>
+<!-- 抽屉底部操作栏 -->
+<div class="px-6 py-4 border-t border-outline-variant/70 bg-surface-container-lowest flex items-center justify-end gap-3 shrink-0">
+<button class="h-[44px] px-5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors font-label-lg text-label-lg" id="cancelDrawerBtn" type="button">
+          取消
+        </button>
+<button class="h-[44px] px-5 rounded bg-primary-container text-on-primary hover:bg-primary transition-colors font-label-lg text-label-lg" type="button">
+          提交并进入二次确认
+        </button>
+</div>
+</aside>
+</div>
+<script>
+    const drawer = document.getElementById('l3Drawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const openBtn = document.getElementById('openDrawerBtn');
+    const closeBtn = document.getElementById('closeDrawerBtn');
+    const cancelBtn = document.getElementById('cancelDrawerBtn');
+    const deltaInput = document.getElementById('deltaInput');
+    const projectedBalance = document.getElementById('projectedBalance');
+
+    function toggleDrawer(show) {
+      if (show) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    openBtn.addEventListener('click', () => toggleDrawer(true));
+    closeBtn.addEventListener('click', () => toggleDrawer(false));
+    cancelBtn.addEventListener('click', () => toggleDrawer(false));
+    backdrop.addEventListener('click', () => toggleDrawer(false));
+
+    deltaInput.addEventListener('input', () => {
+      const base = 12500.0;
+      const val = parseFloat(deltaInput.value.replace(/,/g, ''));
+      if (!isNaN(val)) {
+        const result = base + val;
+        projectedBalance.textContent = result.toLocaleString('en-US', {
+          minimumFractionDigits: 4,
+          maximumFractionDigits: 4
+        }) + ' 份';
+      }
+    });
+  </script>
+</body></html>

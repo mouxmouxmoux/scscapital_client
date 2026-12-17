@@ -1,0 +1,53 @@
+{
+  "specVersion": "V2.1",
+  "projectId": "11078076240472378679",
+  "title": "私募基金销售端管理系统（V2.1 · 微信客户版 + Web 员工版）",
+  "stitchUrl": "https://stitch.withgoogle.com/projects/11078076240472378679",
+  "localDesignDirs": {
+    "investorWeChatMobile": ".stitch/designs/投资者设计",
+    "staffWebDesktop": ".stitch/designs/员工后台"
+  },
+  "designSystem": {
+    "assetId": "assets/4878121834488795112",
+    "displayName": "Private Fund Sales V2.1 Institutional UI",
+    "colorMode": "LIGHT",
+    "primaryColor": "#0F2537",
+    "secondaryColor": "#B08D57",
+    "tertiaryColor": "#1E7E53",
+    "neutralColor": "#F6F8FA",
+    "headlineFont": "NOTO_SANS",
+    "bodyFont": "NOTO_SANS",
+    "labelFont": "INTER",
+    "roundness": "ROUND_EIGHT"
+  },
+  "screens": {
+    "investorWeChatMobile": [
+      { "code": "I-01", "slug": "I-01-investor-login", "id": "9254072708195752023", "deviceType": "MOBILE", "title": "I-01 投资者登录页" },
+      { "code": "I-02", "slug": "I-02-investor-register", "id": "a6eda217d0fb417281a68054d7bcc546", "deviceType": "MOBILE", "title": "I-02 投资者注册页（V2.1：邮箱必填+验证码，手机选填）" },
+      { "code": "I-03", "slug": "I-03-profile-approved", "id": "ea89a9ac323841f9be02489f000cd4e1", "deviceType": "MOBILE", "title": "I-03 我的资料页（V2.1 已准入锁定态 · 合同邮箱锁定）" },
+      { "code": "I-03b", "slug": "I-03b-profile-kyc-upload", "id": "15722108280649679444", "deviceType": "MOBILE", "title": "I-03b 我的资料页（KYC/PI 文件上传 Tab · 待确认态）" },
+      { "code": "I-04a", "slug": "I-04a-trade-funds-approved", "id": "2451336732298663856", "deviceType": "MOBILE", "title": "I-04a 申购与赎回主页（已准入态：可投基金列表）" },
+      { "code": "I-04b", "slug": "I-04b-trade-restricted", "id": "3258370589059985490", "deviceType": "MOBILE", "title": "I-04b 申购与赎回主页（未准入受限引导态）" },
+      { "code": "I-05", "slug": "I-05-fund-detail", "id": "6621982950177732796", "deviceType": "MOBILE", "title": "I-05 基金详情页" },
+      { "code": "I-06", "slug": "I-06-subscribe-apply", "id": "7583dd3c0d654a94b93533a49bdb9d37", "deviceType": "MOBILE", "title": "I-06 申购申请页（V2.1 单页极简，无站内签署步）" },
+      { "code": "I-07", "slug": "I-07-redeem-apply", "id": "914a54130ed146c9bbb308c340b4e890", "deviceType": "MOBILE", "title": "I-07 赎回申请页（V2.1 极简，无可用持仓拆分）" },
+      { "code": "I-08", "slug": "I-08-order-detail-remittance", "id": "51424bd9a9f34b29aee3ca545c5e850b", "deviceType": "MOBILE", "title": "I-08 交易申请详情页（V2.1：汇款指引 + 转账水单上传与追加）" },
+      { "code": "I-09", "slug": "I-09-investments-holdings", "id": "f279aaef05874d14ac2ca0d0385b95ae", "deviceType": "MOBILE", "title": "I-09 我的投资页（V2.1 当前持仓 Tab）" },
+      { "code": "I-09b", "slug": "I-09b-investments-nav", "id": "6156073091155106996", "deviceType": "MOBILE", "title": "I-09b 我的投资页（NAV 查询 Tab · 含更正失效态）" },
+      { "code": "I-10", "slug": "I-10-documents-center", "id": "24a53370f8a54a15b33d00916f3f74cc", "deviceType": "MOBILE", "title": "I-10 我的文件中心（V2.1 新增转账水单分类）" }
+    ],
+    "staffWebDesktop": [
+      { "code": "A-01", "slug": "A-01-admin-login", "id": "14215648931820692882", "deviceType": "DESKTOP", "title": "A-01 员工统一后台登录页" },
+      { "code": "A-04", "slug": "A-04-admin-funds", "id": "10753874975104027478", "deviceType": "DESKTOP", "title": "A-04 基金上架与列表页（导航首项）" },
+      { "code": "A-05", "slug": "A-05-admin-fund-config", "id": "8926415211415071822", "deviceType": "DESKTOP", "title": "A-05 基金详情与配置页" },
+      { "code": "A-02", "slug": "A-02-admin-customers", "id": "10879359586868728962", "deviceType": "DESKTOP", "title": "A-02 客户管理列表页" },
+      { "code": "A-03", "slug": "A-03-admin-customer-detail", "id": "4046017770121586502", "deviceType": "DESKTOP", "title": "A-03 客户详情与维护页" },
+      { "code": "A-06", "slug": "A-06-admin-subscriptions", "id": "368441b9702b4848ba5861bf5c199d06", "deviceType": "DESKTOP", "title": "A-06 申购管理列表页（V2.1）" },
+      { "code": "A-07", "slug": "A-07-admin-subscription-confirm", "id": "c26ca13c35174814aae3e82073a4c9ec", "deviceType": "DESKTOP", "title": "A-07 申购详情与处理页（V2.1：DocuSign + 水单 + 手动确认弹窗）" },
+      { "code": "A-08", "slug": "A-08-admin-redemptions", "id": "3ac8be2cf27d489d8cdb35e729518bf4", "deviceType": "DESKTOP", "title": "A-08 赎回管理列表页（V2.1）" },
+      { "code": "A-09", "slug": "A-09-admin-redemption-confirm", "id": "117139b7cc984b789918a2cfcec7cbc6", "deviceType": "DESKTOP", "title": "A-09 赎回详情与处理页（V2.1：人工核查可赎回 + 手动确认）" },
+      { "code": "A-10a", "slug": "A-10a-admin-shares-ledger", "id": "3726035508592735087", "deviceType": "DESKTOP", "title": "A-10a 份额流水管理页" },
+      { "code": "A-10b", "slug": "A-10b-admin-nav-publish", "id": "4056995169029440409", "deviceType": "DESKTOP", "title": "A-10b NAV 管理页" }
+    ]
+  }
+}

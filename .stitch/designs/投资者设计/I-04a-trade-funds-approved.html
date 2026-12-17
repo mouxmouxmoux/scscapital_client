@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>申购与赎回 - 香港私募基金投资者管理系统</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#005232",
+            "on-tertiary-container": "#419b6d",
+            "inverse-surface": "#2d3133",
+            "surface-bright": "#f8f9fb",
+            "on-surface-variant": "#43474c",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e6e8ea",
+            "on-tertiary": "#ffffff",
+            "outline-variant": "#c3c7cd",
+            "background": "#f8f9fb",
+            "surface-tint": "#4c6075",
+            "primary-fixed": "#cfe5fd",
+            "inverse-primary": "#b3c9e0",
+            "tertiary": "#001207",
+            "on-primary-fixed": "#061d2f",
+            "primary": "#000f1d",
+            "secondary-fixed-dim": "#e8c086",
+            "primary-container": "#0f2537",
+            "surface-container-highest": "#e0e3e5",
+            "secondary": "#775928",
+            "inverse-on-surface": "#eff1f3",
+            "surface-container": "#eceef0",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#b3c9e0",
+            "on-surface": "#191c1e",
+            "outline": "#74777d",
+            "on-background": "#191c1e",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "secondary-container": "#ffd79b",
+            "on-tertiary-fixed": "#002111",
+            "surface-variant": "#e0e3e5",
+            "surface-dim": "#d8dadc",
+            "tertiary-container": "#002a17",
+            "secondary-fixed": "#ffdeae",
+            "on-secondary-container": "#7a5c2b",
+            "error": "#ba1a1a",
+            "surface": "#f8f9fb",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary-fixed": "#281800",
+            "on-error-container": "#93000a",
+            "on-primary-fixed-variant": "#34495c",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#5d4213",
+            "on-primary-container": "#788da3",
+            "tertiary-fixed": "#9bf5c1"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "margin": "1rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "body-sm": ["Noto Sans SC", "Inter", "sans-serif"],
+            "headline-md": ["Noto Sans SC", "Inter", "sans-serif"],
+            "body-md": ["Noto Sans SC", "Inter", "sans-serif"],
+            "label-lg": ["Inter", "Noto Sans SC", "sans-serif"],
+            "label-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-sm": ["Noto Sans SC", "Inter", "sans-serif"],
+            "body-lg": ["Noto Sans SC", "Inter", "sans-serif"],
+            "headline-lg": ["Noto Sans SC", "Inter", "sans-serif"]
+          },
+          "fontSize": {
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex justify-center">
+<div class="w-full max-w-[375px] min-h-screen bg-background flex flex-col relative pb-20">
+<!-- WeChat Native Light Top Bar -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur-sm flex justify-between items-center w-full px-4 h-11 shadow-sm">
+<div class="w-20"></div>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface text-center">申购与赎回</h1>
+<!-- WeChat Official Capsule Button -->
+<div class="w-20 flex justify-end">
+<div class="flex items-center justify-between bg-surface-container-low/80 border border-outline-variant/60 rounded-full px-2.5 h-7 w-[76px]">
+<button aria-label="更多" class="flex items-center justify-center text-on-surface opacity-85 hover:opacity-100" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+<span class="w-[1px] h-3.5 bg-outline-variant/70"></span>
+<button aria-label="关闭" class="flex items-center justify-center text-on-surface opacity-85 hover:opacity-100" type="button">
+<span class="material-symbols-outlined text-[16px]">adjust</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Segmented Tab Bar -->
+<div class="bg-surface-container-lowest px-4 pt-2 pb-3">
+<div class="bg-surface-container-low p-1 rounded-lg grid grid-cols-2 gap-1" role="tablist">
+<button aria-selected="true" class="h-9 rounded-md bg-surface-container-lowest text-primary font-label-lg text-label-lg font-semibold shadow-sm transition-all" id="tab-available" onclick="switchTab('available')" role="tab" type="button">
+          可投基金
+        </button>
+<button aria-selected="false" class="h-9 rounded-md text-on-surface-variant font-label-lg text-label-lg font-medium hover:text-on-surface transition-all" id="tab-current" onclick="switchTab('current')" role="tab" type="button">
+          当前申请
+        </button>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 px-4 pt-3 space-y-3" id="panel-available">
+<!-- Quick Redemption Entry Strip -->
+<a class="block bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-4 py-3 active:bg-surface-container-low transition-colors" href="#redemption">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-primary-container/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[20px]">currency_exchange</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-sm text-[15px] leading-5 font-semibold text-on-surface">发起赎回申请</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate mt-0.5">从已确认持仓中选择份额类别赎回</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0">chevron_right</span>
+</div>
+</a>
+<!-- Section Label -->
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-md text-label-md text-on-surface-variant">已准入可投私募基金 (3)</span>
+</div>
+<!-- Fund Card 1 -->
+<article class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-4 space-y-3">
+<div class="flex items-start justify-between gap-2">
+<h2 class="font-headline-sm text-[16px] leading-[22px] font-semibold text-on-surface">大湾区稳健增长私募基金 SPC</h2>
+<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+            正常
+          </span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">A类 (USD)</span>
+<span class="text-outline-variant text-xs">·</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">B类 (HKD)</span>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-2 border-t border-outline-variant/40">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">最低申购额</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface tabular-nums mt-0.5">USD 100,000.00</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">最新有效 NAV</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface tabular-nums mt-0.5">1.0842</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">(2026-12-09 HKT)</div>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant/40 flex justify-end">
+<a class="inline-flex items-center gap-0.5 font-label-md text-label-md text-primary-container font-semibold hover:opacity-80" href="#fund-1">
+<span>查看详情与发行文件</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</article>
+<!-- Fund Card 2 -->
+<article class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-4 space-y-3">
+<div class="flex items-start justify-between gap-2">
+<h2 class="font-headline-sm text-[16px] leading-[22px] font-semibold text-on-surface">亚太绝对收益多策略基金</h2>
+<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+            正常
+          </span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">I类机构 (USD)</span>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-2 border-t border-outline-variant/40">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">最低申购额</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface tabular-nums mt-0.5">USD 500,000.00</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">最新有效 NAV</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface tabular-nums mt-0.5">1.2450</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">(2026-12-09 HKT)</div>
+</div>
+</div>
+</article>
+<!-- Fund Card 3 -->
+<article class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-4 space-y-3">
+<div class="flex items-start justify-between gap-2">
+<h2 class="font-headline-sm text-[16px] leading-[22px] font-semibold text-on-surface">香港精选债券机会基金</h2>
+<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">
+            暂停申购
+          </span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">A类 (HKD)</span>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-2 border-t border-outline-variant/40">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">最低申购额</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface tabular-nums mt-0.5">HKD 1,000,000.00</div>
+</div>
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">最新有效 NAV</div>
+<div class="font-body-md text-body-md font-semibold text-on-surface tabular-nums mt-0.5">1.0125</div>
+</div>
+</div>
+</article>
+</main>
+<!-- Secondary Tab Panel (Hidden by default) -->
+<section class="hidden flex-1 px-4 pt-8 text-center" id="panel-current">
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-6 space-y-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px]">assignment</span>
+<div class="font-body-md text-body-md font-medium text-on-surface">暂无进行中的申购或赎回申请</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">您可在“可投基金”列表选择产品发起申购</div>
+</div>
+</section>
+<!-- WeUI Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[375px] z-50 bg-surface-container-lowest flex justify-around items-center px-2 h-14 shadow-[0_-1px_4px_rgba(0,0,0,0.06)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-transform duration-150 active:scale-95" href="#profile">
+<span class="material-symbols-outlined text-[22px]">person</span>
+<span class="font-label-sm text-label-sm mt-0.5">资料</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary font-medium py-1 hover:text-primary transition-transform duration-150 active:scale-95" href="#trade">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">swap_horiz</span>
+<span class="font-label-sm text-label-sm mt-0.5 font-semibold">交易</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-transform duration-150 active:scale-95" href="#portfolio">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm mt-0.5">投资</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary transition-transform duration-150 active:scale-95" href="#documents">
+<span class="material-symbols-outlined text-[22px]">description</span>
+<span class="font-label-sm text-label-sm mt-0.5">文件</span>
+</a>
+</nav>
+</div>
+<script>
+    function switchTab(tab) {
+      const btnAvailable = document.getElementById('tab-available');
+      const btnCurrent = document.getElementById('tab-current');
+      const panelAvailable = document.getElementById('panel-available');
+      const panelCurrent = document.getElementById('panel-current');
+
+      if (tab === 'available') {
+        btnAvailable.className = 'h-9 rounded-md bg-surface-container-lowest text-primary font-label-lg text-label-lg font-semibold shadow-sm transition-all';
+        btnCurrent.className = 'h-9 rounded-md text-on-surface-variant font-label-lg text-label-lg font-medium hover:text-on-surface transition-all';
+        panelAvailable.classList.remove('hidden');
+        panelCurrent.classList.add('hidden');
+      } else {
+        btnCurrent.className = 'h-9 rounded-md bg-surface-container-lowest text-primary font-label-lg text-label-lg font-semibold shadow-sm transition-all';
+        btnAvailable.className = 'h-9 rounded-md text-on-surface-variant font-label-lg text-label-lg font-medium hover:text-on-surface transition-all';
+        panelCurrent.classList.remove('hidden');
+        panelAvailable.classList.add('hidden');
+      }
+    }
+  </script>
+</body></html>

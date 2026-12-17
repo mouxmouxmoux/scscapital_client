@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>我的资料 - KYC/PI 文件</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-bright": "#f8f9fb",
+            "secondary-fixed": "#ffdeae",
+            "error": "#ba1a1a",
+            "surface-variant": "#e0e3e5",
+            "tertiary": "#001207",
+            "surface-tint": "#4c6075",
+            "on-tertiary-container": "#419b6d",
+            "surface-dim": "#d8dadc",
+            "surface-container-high": "#e6e8ea",
+            "on-tertiary-fixed": "#002111",
+            "on-primary-fixed": "#061d2f",
+            "on-surface-variant": "#43474c",
+            "outline-variant": "#c3c7cd",
+            "surface-container": "#eceef0",
+            "background": "#f8f9fb",
+            "secondary-fixed-dim": "#e8c086",
+            "primary-fixed": "#cfe5fd",
+            "on-secondary-fixed-variant": "#5d4213",
+            "primary-fixed-dim": "#b3c9e0",
+            "inverse-primary": "#b3c9e0",
+            "primary-container": "#0f2537",
+            "inverse-surface": "#2d3133",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "tertiary-container": "#002a17",
+            "secondary-container": "#ffd79b",
+            "outline": "#74777d",
+            "primary": "#000f1d",
+            "on-secondary-fixed": "#281800",
+            "on-surface": "#191c1e",
+            "on-secondary-container": "#7a5c2b",
+            "surface": "#f8f9fb",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#788da3",
+            "tertiary-fixed": "#9bf5c1",
+            "on-tertiary-fixed-variant": "#005232",
+            "surface-container-low": "#f2f4f6",
+            "surface-container-highest": "#e0e3e5",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#34495c",
+            "secondary": "#775928",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "on-background": "#191c1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-lg-mobile": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "display-lg-mobile": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-lg": ["Inter", "Noto Sans SC", "sans-serif"],
+            "label-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "display-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex justify-center">
+<div class="w-full max-w-[430px] bg-surface min-h-screen flex flex-col relative pb-36">
+<!-- 微信小程序浅色顶部导航栏 -->
+<header class="sticky top-0 z-40 bg-surface-container-lowest shadow-[0_1px_4px_rgba(15,37,55,0.06)]">
+<div class="flex justify-between items-center w-full px-4 h-11">
+<button aria-label="返回" class="w-16 flex items-center justify-start text-on-surface active:opacity-75 transition-opacity duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back_ios</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface text-center">我的资料</h1>
+<!-- 微信官方胶囊按钮 -->
+<div class="w-16 flex justify-end">
+<div class="flex items-center bg-surface-container-low border border-outline-variant/60 rounded-full px-2.5 py-1 gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface">more_horiz</span>
+<span class="w-[1px] h-3.5 bg-outline-variant"></span>
+<span class="material-symbols-outlined text-[16px] text-on-surface">adjust</span>
+</div>
+</div>
+</div>
+</header>
+<!-- 主内容区 -->
+<main class="flex-1 px-4 pt-4 space-y-4">
+<!-- 准入状态横幅卡片 -->
+<section class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/50 shadow-[0_2px_8px_rgba(15,37,55,0.04)]">
+<div class="flex items-center justify-between gap-2 mb-3">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">林嘉欣</span>
+<span class="bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded-lg">个人投资者</span>
+</div>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2.5 py-1 rounded-full shrink-0">待确认</span>
+</div>
+<div class="space-y-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">schedule</span>
+<span>最近提交时间：<span class="text-on-surface font-medium" id="submit-time">2026-12-10 14:40 HKT</span></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">support_agent</span>
+<span>线下服务专线：+852 2888 6600 · ir@hkfund.hk</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-outline-variant/40 flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            当前状态支持随时补充上传或替换文件，保存提交后将自动刷新提交时间（HKT）。
+          </p>
+</div>
+</section>
+<!-- 3 分区水平 Tab 栏 -->
+<nav aria-label="资料分类" class="bg-surface-container-low p-1 rounded-xl grid grid-cols-3 gap-1">
+<button class="tab-btn py-2 px-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" onclick="switchTab(this)" type="button">
+          基础资料
+        </button>
+<button class="tab-btn py-2 px-2 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-primary font-semibold shadow-sm transition-colors" onclick="switchTab(this)" type="button">
+          KYC/PI 文件
+        </button>
+<button class="tab-btn py-2 px-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" onclick="switchTab(this)" type="button">
+          银行账户
+        </button>
+</nav>
+<!-- 分类文件上传卡片（WeUI 分组列表风格） -->
+<div class="space-y-4">
+<!-- 分类 1：身份证明文件（必传） -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 overflow-hidden">
+<div class="px-4 py-3 bg-surface-container-low/60 border-b border-outline-variant/40 flex items-center justify-between">
+<h2 class="font-label-lg text-label-lg font-semibold text-on-surface">身份证明文件（必传）</h2>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant bg-tertiary-fixed/60 px-2 py-0.5 rounded-lg">已上传</span>
+</div>
+<div class="p-4 flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/50 text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md font-medium text-on-surface truncate">HKID_林嘉欣_正反面.pdf (1.4 MB)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">2026-12-10 14:35 HKT</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-2.5 py-1.5 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-variant/40 transition-colors" onclick="showToast('正在打开文件预览：HKID_林嘉欣_正反面.pdf')" type="button">
+                预览
+              </button>
+<button class="px-2.5 py-1.5 rounded-lg border border-primary-container text-primary-container font-label-md text-label-md hover:bg-primary-fixed/30 transition-colors" onclick="showToast('请选择要替换的身份证明文件')" type="button">
+                替换
+              </button>
+</div>
+</div>
+</section>
+<!-- 分类 2：地址证明文件（近 3 个月） -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 overflow-hidden">
+<div class="px-4 py-3 bg-surface-container-low/60 border-b border-outline-variant/40 flex items-center justify-between">
+<h2 class="font-label-lg text-label-lg font-semibold text-on-surface">地址证明文件（近 3 个月）</h2>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant bg-tertiary-fixed/60 px-2 py-0.5 rounded-lg">已上传</span>
+</div>
+<div class="p-4 flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-primary-fixed/50 text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">home_pin</span>
+</div>
+<div class="min-w-0">
+<p class="font-body-md text-body-md font-medium text-on-surface truncate">水电账单_202611.jpg (860 KB)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">近 3 个月有效住址凭证</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-2.5 py-1.5 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-variant/40 transition-colors" onclick="showToast('正在打开文件预览：水电账单_202611.jpg')" type="button">
+                预览
+              </button>
+<button class="px-2.5 py-1.5 rounded-lg border border-primary-container text-primary-container font-label-md text-label-md hover:bg-primary-fixed/30 transition-colors" onclick="showToast('请选择要替换的地址证明文件')" type="button">
+                替换
+              </button>
+</div>
+</div>
+</section>
+<!-- 分类 3：专业投资者（PI）资产/收入证明 -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 overflow-hidden">
+<div class="px-4 py-3 bg-surface-container-low/60 border-b border-outline-variant/40 flex items-center justify-between">
+<h2 class="font-label-lg text-label-lg font-semibold text-on-surface">专业投资者（PI）资产/收入证明</h2>
+<span class="font-label-sm text-label-sm text-on-secondary-container bg-secondary-container/70 px-2 py-0.5 rounded-lg">待补充</span>
+</div>
+<div class="p-4 space-y-3">
+<div class="grid grid-cols-3 gap-2">
+<button class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-lg border border-outline-variant/70 bg-surface-container-low/50 hover:bg-surface-variant/50 active:scale-95 transition-all" onclick="showToast('正在调起微信相机拍照上传')" type="button">
+<span class="material-symbols-outlined text-[22px] text-primary-container">photo_camera</span>
+<span class="font-label-md text-label-md text-on-surface text-center">拍照上传</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-lg border border-outline-variant/70 bg-surface-container-low/50 hover:bg-surface-variant/50 active:scale-95 transition-all" onclick="showToast('正在打开手机相册')" type="button">
+<span class="material-symbols-outlined text-[22px] text-primary-container">photo_library</span>
+<span class="font-label-md text-label-md text-on-surface text-center">从相册选择</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1.5 py-3 px-2 rounded-lg border border-outline-variant/70 bg-surface-container-low/50 hover:bg-surface-variant/50 active:scale-95 transition-all" onclick="showToast('正在打开微信聊天文件')" type="button">
+<span class="material-symbols-outlined text-[22px] text-primary-container">chat</span>
+<span class="font-label-md text-label-md text-on-surface text-center leading-tight">从微信聊天文件选择</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center">
+              支持 PDF / JPG / PNG，单文件最大 10MB
+            </p>
+</div>
+</section>
+</div>
+</main>
+<!-- 底部提交栏（位于 BottomNavBar 上方） -->
+<div class="fixed bottom-14 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-40 px-4 py-2.5 bg-surface/95 backdrop-blur-sm">
+<button class="w-full bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold py-3 rounded-lg shadow-sm active:opacity-90 transition-opacity" onclick="handleSaveSubmit()" type="button">
+        保存并提交资料更新
+      </button>
+</div>
+<!-- WeUI 底部导航栏（4 个 Tab，零角标） -->
+<nav aria-label="主导航" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 flex justify-around items-center px-2 h-14 bg-surface-container-lowest shadow-[0_-2px_10px_rgba(15,37,55,0.05)]">
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary font-medium py-1 hover:text-primary dark:hover:text-primary active:scale-95 transition-transform duration-150" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm mt-0.5">资料</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary dark:hover:text-primary active:scale-95 transition-transform duration-150" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[22px]">swap_horiz</span>
+<span class="font-label-sm text-label-sm mt-0.5">交易</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary dark:hover:text-primary active:scale-95 transition-transform duration-150" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm mt-0.5">投资</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant py-1 hover:text-primary dark:hover:text-primary active:scale-95 transition-transform duration-150" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[22px]">description</span>
+<span class="font-label-sm text-label-sm mt-0.5">文件</span>
+</a>
+</nav>
+<!-- 轻量提示 Toast -->
+<div class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-inverse-surface text-inverse-on-surface font-body-sm text-body-sm px-4 py-2 rounded-lg shadow-lg transition-opacity duration-200" id="toast">
+</div>
+</div>
+<script>
+    function switchTab(el) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-sm');
+        btn.classList.add('text-on-surface-variant');
+      });
+      el.classList.remove('text-on-surface-variant');
+      el.classList.add('bg-surface-container-lowest', 'text-primary', 'font-semibold', 'shadow-sm');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function handleSaveSubmit() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const formatted = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())} HKT`;
+      document.getElementById('submit-time').textContent = formatted;
+      showToast('资料更新已保存并提交，提交时间已刷新');
+    }
+  </script>
+</body></html>

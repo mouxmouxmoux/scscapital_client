@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>我的投资 - 私募基金销售端管理系统</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#061d2f",
+            "on-background": "#191c1e",
+            "on-tertiary-container": "#419b6d",
+            "secondary-container": "#ffd79b",
+            "background": "#f8f9fb",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eff1f3",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "tertiary": "#001207",
+            "secondary-fixed-dim": "#e8c086",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed-variant": "#5d4213",
+            "primary-fixed": "#cfe5fd",
+            "on-primary-container": "#788da3",
+            "surface-bright": "#f8f9fb",
+            "surface-container-low": "#f2f4f6",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed": "#002111",
+            "surface-dim": "#d8dadc",
+            "surface": "#f8f9fb",
+            "surface-container-highest": "#e0e3e5",
+            "surface-variant": "#e0e3e5",
+            "tertiary-fixed": "#9bf5c1",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#b3c9e0",
+            "on-tertiary-fixed-variant": "#005232",
+            "surface-container-high": "#e6e8ea",
+            "surface-container": "#eceef0",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#43474c",
+            "outline-variant": "#c3c7cd",
+            "on-primary-fixed-variant": "#34495c",
+            "primary-fixed-dim": "#b3c9e0",
+            "tertiary-container": "#002a17",
+            "primary-container": "#0f2537",
+            "primary": "#000f1d",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#2d3133",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-container": "#7a5c2b",
+            "surface-tint": "#4c6075",
+            "on-secondary-fixed": "#281800",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#ffdeae",
+            "outline": "#74777d",
+            "secondary": "#775928"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter", "Noto Sans SC"],
+            "body-lg": ["Noto Sans", "Noto Sans SC"],
+            "body-sm": ["Noto Sans", "Noto Sans SC"],
+            "body-md": ["Noto Sans", "Noto Sans SC"],
+            "headline-md": ["Noto Sans", "Noto Sans SC"],
+            "display-lg": ["Noto Sans", "Noto Sans SC"],
+            "headline-sm": ["Noto Sans", "Noto Sans SC"],
+            "display-lg-mobile": ["Noto Sans", "Noto Sans SC"],
+            "headline-lg-mobile": ["Noto Sans", "Noto Sans SC"],
+            "label-sm": ["Inter", "Noto Sans SC"],
+            "headline-lg": ["Noto Sans", "Noto Sans SC"],
+            "label-md": ["Inter", "Noto Sans SC"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface antialiased flex justify-center min-h-screen">
+<!-- 375px Mobile Viewport Shell -->
+<div class="w-full max-w-[375px] min-h-screen bg-background flex flex-col relative shadow-sm">
+<!-- 1. Light Native Top Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between w-full px-space-md h-14 bg-surface-container-lowest">
+<div class="w-20"></div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">我的投资</h1>
+<!-- WeChat Capsule Button (··· | ⊙) -->
+<div class="w-20 flex justify-end">
+<div class="flex items-center h-7 px-2.5 rounded-full border border-outline-variant/60 bg-surface-container-lowest/90 gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface">more_horiz</span>
+<span class="w-[1px] h-3.5 bg-outline-variant/60"></span>
+<span class="material-symbols-outlined text-[16px] text-on-surface">adjust</span>
+</div>
+</div>
+</header>
+<!-- 2. Top 3-Segment Tabs -->
+<nav class="bg-surface-container-lowest px-space-md pt-space-xs pb-space-sm">
+<div class="grid grid-cols-3 bg-surface-container-low p-1 rounded-lg">
+<button class="py-1.5 rounded-md bg-surface-container-lowest text-primary font-label-lg text-label-lg font-semibold shadow-sm transition-all" type="button">
+          当前持仓
+        </button>
+<button class="py-1.5 rounded-md text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface transition-all" type="button">
+          NAV 查询
+        </button>
+<button class="py-1.5 rounded-md text-on-surface-variant font-label-lg text-label-lg hover:text-on-surface transition-all" type="button">
+          交易历史
+        </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-space-md py-space-md space-y-space-md pb-24">
+<!-- 3. Subtle Pending Notice Strip -->
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<span class="material-symbols-outlined text-[16px] text-surface-tint shrink-0">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          提示：未确认申购不计入下方已确认持仓。
+        </p>
+</div>
+<!-- 4. Confirmed Holdings Financial Summary Cards -->
+<div class="space-y-space-md">
+<!-- Holding Card 1 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-space-md space-y-space-md">
+<!-- Card Header -->
+<div class="space-y-1.5">
+<div class="flex items-start justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+                大湾区稳健增长私募基金 SPC
+              </h2>
+<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed/50 text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+                正常
+              </span>
+</div>
+<div>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed/40 text-on-primary-fixed-variant font-label-md text-label-md">
+                A类 · USD
+              </span>
+</div>
+</div>
+<!-- Main Metric -->
+<div class="pt-1 pb-2 border-b border-outline-variant/30">
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">
+              当前已确认持有份额
+            </div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary tabular-nums tracking-tight">
+              12,500.0000 <span class="font-body-md text-body-md text-on-surface-variant font-normal">份</span>
+</div>
+</div>
+<!-- Reference Row -->
+<div class="grid grid-cols-2 gap-3 text-left">
+<div>
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="font-label-md text-label-md text-on-surface-variant">最新已发布 NAV</span>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold tabular-nums">1.0842 USD</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+                  当前有效
+                </span>
+</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-0.5">
+                持仓日期
+              </div>
+<div class="font-label-lg text-label-lg text-on-surface tabular-nums">
+                2026-12-16 HKT
+              </div>
+</div>
+</div>
+<!-- Card Footer Action -->
+<div class="pt-1 flex justify-end">
+<button class="px-3.5 py-1.5 rounded-lg border border-primary-container text-primary-container font-label-lg text-label-lg hover:bg-surface-container-low active:scale-95 transition-all" type="button">
+              发起赎回
+            </button>
+</div>
+</article>
+<!-- Holding Card 2 -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-space-md space-y-space-md">
+<!-- Card Header -->
+<div class="space-y-1.5">
+<div class="flex items-start justify-between gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-snug">
+                亚太绝对收益多策略基金
+              </h2>
+<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-tertiary-fixed/50 text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+                正常
+              </span>
+</div>
+<div>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed/40 text-on-primary-fixed-variant font-label-md text-label-md">
+                I类机构 · USD
+              </span>
+</div>
+</div>
+<!-- Main Metric -->
+<div class="pt-1 pb-2 border-b border-outline-variant/30">
+<div class="font-label-md text-label-md text-on-surface-variant mb-1">
+              当前已确认持有份额
+            </div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary tabular-nums tracking-tight">
+              8,000.0000 <span class="font-body-md text-body-md text-on-surface-variant font-normal">份</span>
+</div>
+</div>
+<!-- Reference Row -->
+<div class="grid grid-cols-2 gap-3 text-left">
+<div>
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="font-label-md text-label-md text-on-surface-variant">最新已发布 NAV</span>
+</div>
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold tabular-nums">1.2450 USD</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+                  当前有效
+                </span>
+</div>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant mb-0.5">
+                持仓日期
+              </div>
+<div class="font-label-lg text-label-lg text-on-surface tabular-nums">
+                2026-12-16 HKT
+              </div>
+</div>
+</div>
+<!-- Card Footer Action -->
+<div class="pt-1 flex justify-end">
+<button class="px-3.5 py-1.5 rounded-lg border border-primary-container text-primary-container font-label-lg text-label-lg hover:bg-surface-container-low active:scale-95 transition-all" type="button">
+              发起赎回
+            </button>
+</div>
+</article>
+</div>
+</main>
+<!-- 5. WeUI Bottom Tab Bar (4 Tabs, Zero Badges) -->
+<nav class="fixed bottom-0 w-full max-w-[375px] bg-surface-container-lowest shadow-[0_-4px_16px_rgba(15,37,55,0.06)] z-50">
+<div class="grid grid-cols-4 h-14 items-center">
+<a class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">person_outline</span>
+<span class="font-label-sm text-label-sm">资料</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">swap_horiz</span>
+<span class="font-label-sm text-label-sm">交易</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-primary font-bold transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">投资</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[22px]">folder_open</span>
+<span class="font-label-sm text-label-sm">文件</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

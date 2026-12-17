@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>发起赎回申请</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e6e8ea",
+            "secondary-container": "#ffd79b",
+            "tertiary": "#001207",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary-fixed": "#281800",
+            "background": "#f8f9fb",
+            "on-primary-container": "#788da3",
+            "on-primary-fixed-variant": "#34495c",
+            "primary-fixed-dim": "#b3c9e0",
+            "primary": "#000f1d",
+            "on-surface-variant": "#43474c",
+            "surface-dim": "#d8dadc",
+            "on-primary": "#ffffff",
+            "secondary": "#775928",
+            "surface-bright": "#f8f9fb",
+            "inverse-surface": "#2d3133",
+            "surface-container": "#eceef0",
+            "tertiary-container": "#002a17",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e0e3e5",
+            "error": "#ba1a1a",
+            "surface-variant": "#e0e3e5",
+            "inverse-primary": "#b3c9e0",
+            "on-tertiary-fixed": "#002111",
+            "on-secondary-container": "#7a5c2b",
+            "tertiary-fixed": "#9bf5c1",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed-variant": "#5d4213",
+            "on-primary-fixed": "#061d2f",
+            "outline": "#74777d",
+            "secondary-fixed": "#ffdeae",
+            "error-container": "#ffdad6",
+            "inverse-on-surface": "#eff1f3",
+            "on-error": "#ffffff",
+            "primary-container": "#0f2537",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#c3c7cd",
+            "on-tertiary-fixed-variant": "#005232",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#cfe5fd",
+            "on-tertiary-container": "#419b6d",
+            "secondary-fixed-dim": "#e8c086",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "on-surface": "#191c1e",
+            "surface": "#f8f9fb",
+            "on-background": "#191c1e",
+            "surface-tint": "#4c6075"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "label-sm": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Noto Sans"
+            ],
+            "body-sm": [
+              "Noto Sans"
+            ],
+            "headline-lg-mobile": [
+              "Noto Sans"
+            ],
+            "display-lg-mobile": [
+              "Noto Sans"
+            ],
+            "body-lg": [
+              "Noto Sans"
+            ],
+            "display-lg": [
+              "Noto Sans"
+            ],
+            "headline-lg": [
+              "Noto Sans"
+            ],
+            "headline-sm": [
+              "Noto Sans"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "body-md": [
+              "Noto Sans"
+            ]
+          },
+          "fontSize": {
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .safe-area-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+<div class="w-full max-w-[375px] mx-auto min-h-screen bg-surface flex flex-col relative">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex items-center justify-between w-full px-margin h-14 bg-surface-container-lowest dark:bg-inverse-surface">
+<button aria-label="返回" class="w-9 h-9 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container dark:hover:bg-surface-container-high active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface font-bold tracking-tight">
+        发起赎回申请
+      </h1>
+<!-- WeChat Capsule Button (··· | ⊙) -->
+<div class="flex items-center h-8 px-2.5 rounded-full border border-outline-variant/60 bg-surface-container-lowest/90 gap-2">
+<button aria-label="更多" class="flex items-center justify-center text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="more_horiz">more_horiz</span>
+</button>
+<span class="w-[1px] h-3.5 bg-outline-variant/60"></span>
+<button aria-label="关闭" class="flex items-center justify-center text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="adjust">adjust</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-margin pt-space-md pb-28 flex flex-col gap-space-md">
+<!-- 1. Confirmed Holding Selection Card (Read-Only) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-md flex flex-col gap-space-md">
+<!-- Picker Row -->
+<button class="w-full flex items-center justify-between gap-space-sm text-left group active:scale-[0.99] transition-all duration-150" type="button">
+<div class="flex flex-col gap-0.5 min-w-0">
+<span class="text-label-sm font-label-sm text-on-surface-variant">赎回基金产品</span>
+<span class="text-body-lg font-body-lg font-semibold text-on-surface truncate">
+              大湾区稳健增长私募基金 SPC · A类 (USD)
+            </span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] shrink-0 group-hover:translate-x-0.5 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="h-[1px] w-full bg-outline-variant/30"></div>
+<!-- Single Clean Confirmed Holding Metric Row -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-baseline justify-between gap-space-sm">
+<span class="text-body-sm font-body-sm text-on-surface-variant">当前已确认持有份额</span>
+<span class="text-body-lg font-body-lg font-semibold text-primary-container tabular-nums">12,500.0000 份</span>
+</div>
+<div class="flex items-baseline justify-between gap-space-sm">
+<span class="text-body-sm font-body-sm text-on-surface-variant">最新已发布 NAV 参考</span>
+<span class="text-body-sm font-body-sm text-on-surface tabular-nums">1.0842 USD（2026-12-16 HKT）</span>
+</div>
+</div>
+</section>
+<!-- 2. Redemption Quantity Input Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-md flex flex-col gap-space-md">
+<!-- Mode Toggle Pills -->
+<div class="flex items-center justify-between gap-space-sm">
+<span class="text-label-md font-label-md text-on-surface-variant">赎回方式</span>
+<div aria-label="赎回方式" class="inline-flex p-1 rounded-lg bg-surface-container-low border border-outline-variant/30" role="tablist">
+<button aria-selected="true" class="px-3 py-1 rounded-md text-label-md font-label-md bg-primary-container text-on-primary transition-all duration-150" id="mode-shares" role="tab" type="button">
+              按份额赎回
+            </button>
+<button aria-selected="false" class="px-3 py-1 rounded-md text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-all duration-150" id="mode-amount" role="tab" type="button">
+              按金额赎回
+            </button>
+</div>
+</div>
+<!-- Large Tabular-Nums Input Field -->
+<div class="flex flex-col gap-space-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant" for="redemption-input" id="input-label">
+            申请赎回份额
+          </label>
+<div class="flex items-baseline justify-between border-b-2 border-primary-container/80 pb-2 focus-within:border-primary transition-colors">
+<input class="w-full bg-transparent border-0 p-0 text-display-lg-mobile font-display-lg-mobile text-on-surface tabular-nums focus:ring-0 placeholder:text-outline-variant" id="redemption-input" inputmode="decimal" placeholder="0.0000" type="text" value="5,000.0000"/>
+<span class="text-body-lg font-body-lg font-semibold text-on-surface-variant ml-2 shrink-0" id="input-unit">份</span>
+</div>
+</div>
+<!-- Helper Notice Strip -->
+<div class="rounded-lg bg-surface-container-low px-3 py-2.5 flex items-start gap-2 border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] mt-0.5 shrink-0" data-icon="info">info</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+            提交后将由机构员工在线下人工核对您的持仓与基金赎回条款（如锁定期/通知期），并确认是否可赎回。
+          </p>
+</div>
+</section>
+<!-- 3. Read-Only Receiving Bank Account Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm pb-1">
+<h2 class="text-label-lg font-label-lg font-semibold text-on-surface">
+            赎回收款银行账户（已准入锁定）
+          </h2>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]" data-icon="lock">lock</span>
+</div>
+<div class="h-[1px] w-full bg-outline-variant/30"></div>
+<dl class="flex flex-col gap-2.5 pt-1">
+<div class="flex items-baseline justify-between gap-space-md">
+<dt class="text-body-sm font-body-sm text-on-surface-variant shrink-0">收款人</dt>
+<dd class="text-body-md font-body-md font-medium text-on-surface text-right">陈志明</dd>
+</div>
+<div class="flex items-baseline justify-between gap-space-md">
+<dt class="text-body-sm font-body-sm text-on-surface-variant shrink-0">开户行</dt>
+<dd class="text-body-md font-body-md font-medium text-on-surface text-right">汇丰银行香港 (HSBC Hong Kong)</dd>
+</div>
+<div class="flex items-baseline justify-between gap-space-md">
+<dt class="text-body-sm font-body-sm text-on-surface-variant shrink-0">账号</dt>
+<dd class="text-body-md font-body-md font-medium text-on-surface tabular-nums text-right">808-****-883</dd>
+</div>
+<div class="flex items-baseline justify-between gap-space-md">
+<dt class="text-body-sm font-body-sm text-on-surface-variant shrink-0">币种</dt>
+<dd class="text-body-md font-body-md font-medium text-on-surface text-right">USD</dd>
+</div>
+<div class="flex items-baseline justify-between gap-space-md">
+<dt class="text-body-sm font-body-sm text-on-surface-variant shrink-0">SWIFT</dt>
+<dd class="text-body-md font-body-md font-medium text-on-surface tabular-nums text-right">HSBCHKHHHKH</dd>
+</div>
+</dl>
+</section>
+</main>
+<!-- Sticky Dual-Action Footer (with Safe Area) -->
+<footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[375px] bg-surface-container-lowest/95 backdrop-blur-sm px-margin pt-3 safe-area-bottom z-40">
+<div class="flex items-center gap-3 w-full">
+<button class="w-[35%] py-3 px-2 rounded-lg border border-primary-container text-primary-container bg-transparent text-label-lg font-label-lg font-semibold active:scale-95 transition-all duration-150" id="btn-draft" type="button">
+          保存草稿
+        </button>
+<button class="w-[65%] py-3 px-4 rounded-lg bg-primary-container text-on-primary text-label-lg font-label-lg font-semibold active:scale-95 transition-all duration-150" id="btn-submit" type="button">
+          确认提交赎回申请
+        </button>
+</div>
+</footer>
+<!-- Subtle Toast Feedback -->
+<div class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg bg-inverse-surface text-inverse-on-surface text-body-sm font-body-sm opacity-0 pointer-events-none transition-opacity duration-200" id="toast">
+      已保存草稿
+    </div>
+</div>
+<script>
+    (function () {
+      const modeSharesBtn = document.getElementById('mode-shares');
+      const modeAmountBtn = document.getElementById('mode-amount');
+      const inputLabel = document.getElementById('input-label');
+      const inputUnit = document.getElementById('input-unit');
+      const inputField = document.getElementById('redemption-input');
+      const toast = document.getElementById('toast');
+      const btnDraft = document.getElementById('btn-draft');
+      const btnSubmit = document.getElementById('btn-submit');
+
+      function setMode(mode) {
+        if (mode === 'shares') {
+          modeSharesBtn.classList.add('bg-primary-container', 'text-on-primary');
+          modeSharesBtn.classList.remove('text-on-surface-variant');
+          modeSharesBtn.setAttribute('aria-selected', 'true');
+
+          modeAmountBtn.classList.remove('bg-primary-container', 'text-on-primary');
+          modeAmountBtn.classList.add('text-on-surface-variant');
+          modeAmountBtn.setAttribute('aria-selected', 'false');
+
+          inputLabel.textContent = '申请赎回份额';
+          inputUnit.textContent = '份';
+          if (inputField.value === '5,421.00') {
+            inputField.value = '5,000.0000';
+          }
+        } else {
+          modeAmountBtn.classList.add('bg-primary-container', 'text-on-primary');
+          modeAmountBtn.classList.remove('text-on-surface-variant');
+          modeAmountBtn.setAttribute('aria-selected', 'true');
+
+          modeSharesBtn.classList.remove('bg-primary-container', 'text-on-primary');
+          modeSharesBtn.classList.add('text-on-surface-variant');
+          modeSharesBtn.setAttribute('aria-selected', 'false');
+
+          inputLabel.textContent = '申请赎回金额';
+          inputUnit.textContent = 'USD';
+          if (inputField.value === '5,000.0000') {
+            inputField.value = '5,421.00';
+          }
+        }
+      }
+
+      modeSharesBtn.addEventListener('click', function () { setMode('shares'); });
+      modeAmountBtn.addEventListener('click', function () { setMode('amount'); });
+
+      let toastTimer;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.remove('opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('opacity-0');
+        }, 2000);
+      }
+
+      btnDraft.addEventListener('click', function () {
+        showToast('已保存赎回申请草稿');
+      });
+
+      btnSubmit.addEventListener('click', function () {
+        showToast('赎回申请已提交，等待人工核对');
+      });
+    })();
+  </script>
+</body></html>

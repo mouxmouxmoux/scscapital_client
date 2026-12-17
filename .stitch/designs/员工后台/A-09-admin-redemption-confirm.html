@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>A-09 赎回详情与处理页 - 私募基金销售端管理系统</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#b3c9e0",
+            "primary": "#000f1d",
+            "on-surface": "#191c1e",
+            "background": "#f8f9fb",
+            "surface-container-highest": "#e0e3e5",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "on-background": "#191c1e",
+            "secondary": "#775928",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary-fixed-variant": "#5d4213",
+            "tertiary": "#001207",
+            "inverse-on-surface": "#eff1f3",
+            "on-surface-variant": "#43474c",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "surface-tint": "#4c6075",
+            "on-secondary-fixed": "#281800",
+            "on-tertiary-fixed": "#002111",
+            "on-primary-container": "#788da3",
+            "on-secondary": "#ffffff",
+            "surface-dim": "#d8dadc",
+            "secondary-fixed": "#ffdeae",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#419b6d",
+            "inverse-surface": "#2d3133",
+            "secondary-container": "#ffd79b",
+            "surface-variant": "#e0e3e5",
+            "surface-container-high": "#e6e8ea",
+            "primary-fixed": "#cfe5fd",
+            "secondary-fixed-dim": "#e8c086",
+            "primary-fixed-dim": "#b3c9e0",
+            "primary-container": "#0f2537",
+            "surface-bright": "#f8f9fb",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#34495c",
+            "on-tertiary-fixed-variant": "#005232",
+            "outline": "#74777d",
+            "tertiary-fixed": "#9bf5c1",
+            "tertiary-container": "#002a17",
+            "on-primary-fixed": "#061d2f",
+            "outline-variant": "#c3c7cd",
+            "on-secondary-container": "#7a5c2b",
+            "surface-container": "#eceef0",
+            "surface": "#f8f9fb"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "body-lg": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "display-lg-mobile": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "headline-lg": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "headline-sm": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "body-sm": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "label-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "label-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "body-md": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "display-lg": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "label-lg": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-lg-mobile": ["Noto Sans SC", "Noto Sans", "sans-serif"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex">
+<!-- Left Fixed Sidebar (220px, V2.1 Order) -->
+<aside class="fixed left-0 top-0 h-screen w-[220px] flex flex-col justify-between py-6 px-3 z-40 bg-primary-container dark:bg-primary">
+<div>
+<!-- Brand Header -->
+<div class="px-3 mb-8 flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">account_balance</span>
+</div>
+<div class="min-w-0">
+<div class="font-headline-sm text-label-lg font-bold text-on-primary dark:text-inverse-on-surface leading-tight truncate">私募基金管理系统</div>
+<div class="font-label-sm text-label-sm text-on-primary-container truncate mt-0.5">销售端统一工作台</div>
+</div>
+</div>
+<!-- Navigation Links (Zero Badges) -->
+<nav aria-label="主导航" class="space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary-container dark:text-on-surface-variant font-label-lg text-label-lg pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-primary dark:hover:bg-inverse-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+<span>基金</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary-container dark:text-on-surface-variant font-label-lg text-label-lg pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-primary dark:hover:bg-inverse-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>客户</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary-container dark:text-on-surface-variant font-label-lg text-label-lg pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-primary dark:hover:bg-inverse-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>申购</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 rounded-r-lg bg-primary/60 text-on-primary dark:text-inverse-primary font-label-lg text-label-lg border-l-4 border-secondary-fixed pl-3 active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">currency_exchange</span>
+<span>赎回</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary-container dark:text-on-surface-variant font-label-lg text-label-lg pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-primary dark:hover:bg-inverse-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>份额</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg text-on-primary-container dark:text-on-surface-variant font-label-lg text-label-lg pl-4 hover:text-on-primary dark:hover:text-inverse-on-surface hover:bg-primary dark:hover:bg-inverse-surface active:scale-95 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>NAV</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-3 pt-4 border-t border-on-primary-fixed-variant/30">
+<div class="flex items-center gap-3">
+<img alt="员工头像" class="w-8 h-8 rounded-full object-cover bg-primary-fixed-dim" data-alt="A clean, professional corporate portrait of a Chinese male senior operations manager in a dark navy suit and crisp white shirt, set against a soft neutral light-gray studio background, natural lighting, authoritative and composed expression, Meridian corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpvIUaW889olJzTmhOuQicO5zRHRa5SfShNgZInEe0Mfb15D7CJ7VLoZT6mI3YoKR9R2YVd6q4DInQY3uMsdHFGxtc6EJKLJz2CGodxVdhM_dyIUwA-Nc8iaY4UODhK4Q6pFy0WACN3JbMWXgPcdqpt0tjH9wP50Cf6NT0IOONx-rHuwaYIkz__qf789rnr4ezAl6einGh0xpSAeSJPzhQM7I3y0M1mb22Xy8l49XUrZAbI-kgAvtlVzsBeL2VRjc"/>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-primary truncate">张伟明</div>
+<div class="font-label-sm text-label-sm text-on-primary-container truncate">L3 关键结果维护</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Wrapper -->
+<div class="flex-1 ml-[220px] min-w-0 flex flex-col min-h-screen">
+<!-- Top Breadcrumb & Role Bar -->
+<header class="sticky top-0 w-full h-16 flex justify-between items-center px-8 z-30 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-2 font-body-md text-body-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">赎回管理</a>
+<span class="text-outline">/</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">赎回详情</a>
+<span class="text-outline">/</span>
+<span class="font-label-lg text-label-lg font-semibold text-primary tabular-nums">RED-20261217-0031</span>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span class="font-label-md text-label-md text-on-surface">张伟明 · L3 关键结果维护</span>
+</div>
+<button class="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant hover:text-error transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>安全登出</span>
+</button>
+</div>
+</header>
+<!-- 2-Column Workspace Layout -->
+<main class="flex-1 p-8 max-w-[1440px] w-full mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Application Overview & Manual Eligibility Check (5 cols) -->
+<div class="lg:col-span-5 space-y-6">
+<!-- 申请概览与持仓核查参考卡 (Read-Only, tabular-nums) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6">
+<div class="flex items-center justify-between pb-4 mb-5 border-b border-outline-variant/50">
+<div>
+<h1 class="font-headline-sm text-headline-sm text-primary">申请概览与持仓核查参考</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">只读参考信息 · 核对客户持仓与收款账户</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                处理中
+              </span>
+</div>
+<dl class="space-y-4">
+<div class="flex items-center justify-between">
+<dt class="font-body-md text-body-md text-on-surface-variant">申请编号</dt>
+<dd class="font-label-lg text-label-lg font-semibold text-on-surface tabular-nums">RED-20261217-0031</dd>
+</div>
+<div class="flex items-center justify-between">
+<dt class="font-body-md text-body-md text-on-surface-variant">客户</dt>
+<dd class="flex items-center gap-3">
+<span class="font-body-md text-body-md font-medium text-on-surface">陈志明 (个人)</span>
+<a class="font-label-md text-label-md text-primary hover:underline inline-flex items-center" href="#">查看客户资料 &gt;</a>
+</dd>
+</div>
+<div class="flex items-center justify-between">
+<dt class="font-body-md text-body-md text-on-surface-variant">基金</dt>
+<dd class="flex items-center gap-2 text-right">
+<span class="font-body-md text-body-md font-medium text-on-surface">大湾区稳健增长 SPC · A类 (USD)</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">正常</span>
+</dd>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 grid grid-cols-2 gap-4">
+<div class="p-3.5 rounded-lg bg-surface-container-low">
+<dt class="font-label-md text-label-md text-on-surface-variant">申请赎回份额</dt>
+<dd class="font-headline-sm text-headline-sm text-primary tabular-nums mt-1">5,000.0000 <span class="font-body-sm text-body-sm font-normal text-on-surface-variant">份</span></dd>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low">
+<dt class="font-label-md text-label-md text-on-surface-variant">客户当前已确认持仓</dt>
+<dd class="font-headline-sm text-headline-sm text-on-surface tabular-nums mt-1">12,500.0000 <span class="font-body-sm text-body-sm font-normal text-on-surface-variant">份</span></dd>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant/40">
+<dt class="font-label-md text-label-md text-on-surface-variant mb-2">客户收款银行参考</dt>
+<dd class="p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/40">
+<div class="font-label-lg text-label-lg font-medium text-on-surface tabular-nums">汇丰银行香港 (HSBC) · 808-****-883 · USD · HSBCHKHHHKH</div>
+<div class="flex items-center gap-1.5 mt-2 font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+<span>线下手动办理同名银行付款，系统无银行交互</span>
+</div>
+</dd>
+</div>
+</dl>
+</section>
+<!-- 可赎回资格核查操作区 (L2/L3) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-label-lg text-label-lg font-semibold text-primary">可赎回资格核查操作区 (L2/L3)</h2>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant bg-tertiary-fixed px-2.5 py-0.5 rounded-full">已核查</span>
+</div>
+<div class="p-3.5 rounded-lg bg-tertiary-fixed/30 border border-tertiary-fixed-dim/50 flex items-start gap-2.5 mb-5">
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-fixed-variant shrink-0 mt-0.5">verified</span>
+<p class="font-body-md text-body-md text-on-tertiary-fixed font-medium">已人工核对持仓与锁定期条款，确认可赎回（已推进至处理中）</p>
+</div>
+<div class="pt-4 border-t border-outline-variant/40">
+<div class="font-label-md text-label-md text-on-surface-variant mb-3">异常处理</div>
+<div class="flex flex-wrap gap-2.5">
+<button class="px-3.5 py-2 rounded-lg border border-error/40 text-error hover:bg-error-container/40 font-label-md text-label-md transition-colors active:scale-95" type="button">
+                  拒绝申请（必填原因）
+                </button>
+<button class="px-3.5 py-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors active:scale-95" type="button">
+                  维护为未完成
+                </button>
+<button class="px-3.5 py-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors active:scale-95" type="button">
+                  线下撤回
+                </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Stage B · L3 单表赎回确认，一步置为已确认终态 (7 cols) -->
+<div class="lg:col-span-7">
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-6">
+<div class="pb-4 mb-6 border-b border-outline-variant/50 flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">单表录入赎回确认结果（仅 L3 · 线下付款完成后一步终结）</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">提交并二次确认后，申请状态将直接置为「已确认」终态并同步更新客户持仓</p>
+</div>
+<span class="px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm shrink-0">Stage B · L3 专属</span>
+</div>
+<form class="space-y-5" id="redemptionConfirmForm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- 确认日期 / 付款完成日期 (HKT) -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="confirmDate">确认日期 / 付款完成日期 (HKT)</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body-md text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20" id="confirmDate" type="date" value="2026-12-17"/>
+</div>
+<!-- 适用 NAV (4位小数) -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="navValue">适用 NAV (4位小数)</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body-md text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20" id="navValue" type="text" value="1.0842"/>
+</div>
+<!-- 确认赎回金额 (2位小数) -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="confirmAmount">确认赎回金额 (2位小数)</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body-md text-body-md font-semibold text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20" id="confirmAmount" type="text" value="USD 5,421.00"/>
+</div>
+<!-- 只读原持仓参考 -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5">只读原持仓参考</label>
+<div class="w-full rounded-lg border border-outline-variant/60 bg-surface-container-low px-3.5 py-2.5 font-body-md text-body-md text-on-surface-variant tabular-nums">
+                    12,500.0000 份
+                  </div>
+</div>
+</div>
+<!-- 手动填写变动份额与最新持仓 -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/60 space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div>
+<label class="block font-label-md text-label-md font-semibold text-primary mb-1.5" for="deltaUnits">手动填写变动份额（扣减，4位小数）</label>
+<input class="w-full rounded-lg border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body-md text-body-md font-semibold text-error tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20" id="deltaUnits" type="text" value="-5,000.0000"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md font-semibold text-primary mb-1.5" for="newHolding">手动填写最新持仓（4位小数）</label>
+<input class="w-full rounded-lg border border-outline bg-surface-container-lowest px-3.5 py-2.5 font-body-md text-body-md font-semibold text-primary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20" id="newHolding" type="text" value="7,500.0000"/>
+</div>
+</div>
+<div class="flex items-start gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">warning</span>
+<p class="font-body-sm text-body-sm">系统不自动扣减持仓；二次确认弹窗将自动比对（原持仓 - 扣减份额）与录入新持仓，若不一致将提示黄色参考警示。</p>
+</div>
+</div>
+<!-- 上传赎回确认单 (PDF) -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">上传赎回确认单 (PDF)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-6 text-center hover:border-primary/60 hover:bg-surface-container-low/50 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[32px] text-on-surface-variant mb-2">upload_file</span>
+<p class="font-body-md text-body-md text-on-surface">点击或拖拽 PDF 文件至此处上传</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">支持 .pdf 格式，单个文件不超过 10MB</p>
+</div>
+</div>
+<!-- Primary CTA -->
+<div class="pt-2">
+<button class="w-full py-3 px-6 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg font-semibold transition-colors active:scale-[0.99] flex items-center justify-center gap-2" id="openConfirmModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>录入赎回确认并更新持仓（需二次确认）</span>
+</button>
+</div>
+</form>
+<!-- Minimal Footer Trace Line -->
+<div class="mt-6 pt-4 border-t border-outline-variant/40 flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+<span>关联份额流水号：确认后生成 · 最近更新：张伟明 2026-12-17 10:30 HKT</span>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- Secondary Confirmation Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/40 backdrop-blur-[2px] p-4" id="confirmModal">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant max-w-md w-full p-6 shadow-xl">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-primary">二次确认：赎回结果与持仓更新</h3>
+<button class="text-on-surface-variant hover:text-on-surface" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="hidden mb-4 p-3 rounded-lg bg-secondary-container/70 border border-secondary/30 flex items-start gap-2" id="mismatchWarning">
+<span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5">warning</span>
+<p class="font-body-sm text-body-sm text-on-secondary-fixed">参考警示：原持仓 (12,500.0000) 减去扣减份额与您录入的最新持仓不一致，请核实后确认。</p>
+</div>
+<dl class="space-y-2.5 p-4 rounded-lg bg-surface-container-low mb-5 font-body-md text-body-md tabular-nums">
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">原持仓参考</dt>
+<dd class="text-on-surface">12,500.0000 份</dd>
+</div>
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">本次变动份额</dt>
+<dd class="text-error font-semibold" id="modalDelta">-5,000.0000 份</dd>
+</div>
+<div class="flex justify-between pt-2 border-t border-outline-variant/50">
+<dt class="text-on-surface font-medium">录入最新持仓</dt>
+<dd class="text-primary font-bold" id="modalNewHolding">7,500.0000 份</dd>
+</div>
+</dl>
+<div class="flex justify-end gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-md text-label-md" id="cancelModalBtn" type="button">返回修改</button>
+<button class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-semibold" id="finalSubmitBtn" type="button">确认提交并终结</button>
+</div>
+</div>
+</div>
+<script>
+    const modal = document.getElementById('confirmModal');
+    const openBtn = document.getElementById('openConfirmModalBtn');
+    const closeBtn = document.getElementById('closeModalBtn');
+    const cancelBtn = document.getElementById('cancelModalBtn');
+    const finalBtn = document.getElementById('finalSubmitBtn');
+    const mismatchWarning = document.getElementById('mismatchWarning');
+
+    function parseNum(val) {
+      return parseFloat(String(val).replace(/,/g, '')) || 0;
+    }
+
+    openBtn.addEventListener('click', () => {
+      const deltaStr = document.getElementById('deltaUnits').value;
+      const newHoldingStr = document.getElementById('newHolding').value;
+      const delta = parseNum(deltaStr);
+      const newHolding = parseNum(newHoldingStr);
+      const expected = 12500 - Math.abs(delta);
+
+      document.getElementById('modalDelta').textContent = `${deltaStr} 份`;
+      document.getElementById('modalNewHolding').textContent = `${newHoldingStr} 份`;
+
+      if (Math.abs(expected - newHolding) > 0.00005) {
+        mismatchWarning.classList.remove('hidden');
+      } else {
+        mismatchWarning.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+    finalBtn.addEventListener('click', closeModal);
+  </script>
+</body></html>

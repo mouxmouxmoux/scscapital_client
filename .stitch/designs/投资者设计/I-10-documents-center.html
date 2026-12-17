@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>我的文件 - 私募基金销售端管理系统</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#419b6d",
+            "error-container": "#ffdad6",
+            "secondary": "#775928",
+            "primary-fixed": "#cfe5fd",
+            "on-error-container": "#93000a",
+            "primary": "#000f1d",
+            "surface-container": "#eceef0",
+            "surface-dim": "#d8dadc",
+            "primary-fixed-dim": "#b3c9e0",
+            "inverse-primary": "#b3c9e0",
+            "surface-container-low": "#f2f4f6",
+            "on-surface": "#191c1e",
+            "secondary-container": "#ffd79b",
+            "outline-variant": "#c3c7cd",
+            "surface-variant": "#e0e3e5",
+            "surface-container-high": "#e6e8ea",
+            "inverse-on-surface": "#eff1f3",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#ffdeae",
+            "on-secondary-container": "#7a5c2b",
+            "inverse-surface": "#2d3133",
+            "surface-bright": "#f8f9fb",
+            "surface": "#f8f9fb",
+            "on-primary-fixed": "#061d2f",
+            "background": "#f8f9fb",
+            "on-primary-fixed-variant": "#34495c",
+            "error": "#ba1a1a",
+            "tertiary-container": "#002a17",
+            "on-secondary": "#ffffff",
+            "on-background": "#191c1e",
+            "outline": "#74777d",
+            "on-tertiary-fixed": "#002111",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "on-secondary-fixed-variant": "#5d4213",
+            "primary-container": "#0f2537",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#281800",
+            "on-tertiary-fixed-variant": "#005232",
+            "secondary-fixed-dim": "#e8c086",
+            "surface-container-highest": "#e0e3e5",
+            "on-primary-container": "#788da3",
+            "surface-tint": "#4c6075",
+            "tertiary": "#001207",
+            "tertiary-fixed": "#9bf5c1",
+            "on-surface-variant": "#43474c",
+            "surface-container-lowest": "#ffffff",
+            "on-error": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-lg-mobile": ["Noto Sans"],
+            "display-lg": ["Noto Sans"],
+            "body-lg": ["Noto Sans"],
+            "body-sm": ["Noto Sans"],
+            "headline-lg": ["Noto Sans"],
+            "label-sm": ["Inter"],
+            "display-lg-mobile": ["Noto Sans"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Noto Sans"],
+            "headline-md": ["Noto Sans"],
+            "body-md": ["Noto Sans"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex justify-center antialiased">
+<!-- Mobile 375px Shell -->
+<div class="w-full max-w-[375px] min-h-screen bg-background flex flex-col relative">
+<!-- 1. Light Native Top Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between w-full px-margin h-14 bg-surface-container-lowest">
+<!-- Left balance spacer -->
+<div class="w-20"></div>
+<!-- Centered Title -->
+<h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">我的文件</h1>
+<!-- Top-Right WeChat Capsule Button (··· | ⊙) -->
+<div class="w-20 flex justify-end">
+<div class="flex items-center h-8 px-2.5 rounded-full bg-surface-container-low/80 border border-outline-variant/60 gap-2">
+<button aria-label="更多" class="flex items-center justify-center text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+<span class="w-[1px] h-3.5 bg-outline-variant/80"></span>
+<button aria-label="关闭" class="flex items-center justify-center text-on-surface active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[16px]">radio_button_checked</span>
+</button>
+</div>
+</div>
+</header>
+<!-- 2. Horizontal Scrollable Category Tabs (V2.1 Updated) -->
+<nav aria-label="文件分类" class="bg-surface-container-lowest pb-3 pt-1">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar px-margin" id="category-tabs">
+<button class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md transition-all duration-150 active:scale-95" data-category="全部" type="button">全部</button>
+<button class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-150 active:scale-95" data-category="基金发行文件" type="button">基金发行文件</button>
+<button class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-150 active:scale-95" data-category="已归档签署合同" type="button">已归档签署合同</button>
+<button class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-150 active:scale-95" data-category="转账水单" type="button">转账水单</button>
+<button class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-150 active:scale-95" data-category="申购确认文件" type="button">申购确认文件</button>
+<button class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-150 active:scale-95" data-category="赎回确认文件" type="button">赎回确认文件</button>
+<button class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md transition-all duration-150 active:scale-95" data-category="其他发布文件" type="button">其他发布文件</button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 px-4 pt-4 pb-24 flex flex-col gap-3">
+<!-- 3. Controlled Document List (WeUI Grouped Cards) -->
+<div class="flex flex-col gap-3" id="document-list">
+<!-- Row 1 (New V2.1 Transfer Slip) -->
+<article class="doc-card bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40 flex flex-col gap-3 transition-all duration-150" data-category="转账水单">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/40 text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">image</span>
+</div>
+<div class="flex-1 min-w-0">
+<h2 class="font-label-lg text-label-lg text-on-surface font-semibold break-all leading-snug">HSBC_汇款水单_SUB-20261217-0089.jpg</h2>
+<div class="mt-1.5 flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm">转账水单</span>
+</div>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">大湾区稳健增长私募基金 SPC · 上传于 2026-12-17 10:15 HKT</p>
+</div>
+</div>
+<div class="flex justify-end pt-2 border-t border-surface-container">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md active:scale-95 transition-all duration-150" onclick="openPreview('HSBC_汇款水单_SUB-20261217-0089.jpg')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>安全预览 / 下载</span>
+</button>
+</div>
+</article>
+<!-- Row 2 -->
+<article class="doc-card bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40 flex flex-col gap-3 transition-all duration-150" data-category="已归档签署合同">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/50 text-on-primary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<h2 class="font-label-lg text-label-lg text-on-surface font-semibold break-all leading-snug">基金认购协议_DocuSign已归档_0089.pdf</h2>
+<div class="mt-1.5 flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">已归档签署合同</span>
+</div>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">大湾区稳健增长私募基金 SPC · 归档于 2026-12-16 17:30 HKT</p>
+</div>
+</div>
+<div class="flex justify-end pt-2 border-t border-surface-container">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md active:scale-95 transition-all duration-150" onclick="openPreview('基金认购协议_DocuSign已归档_0089.pdf')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>安全预览 / 下载</span>
+</button>
+</div>
+</article>
+<!-- Row 3 -->
+<article class="doc-card bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40 flex flex-col gap-3 transition-all duration-150" data-category="申购确认文件">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed/50 text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<h2 class="font-label-lg text-label-lg text-on-surface font-semibold break-all leading-snug">申购确认单_SUB-20261115-0042.pdf</h2>
+<div class="mt-1.5 flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-tertiary-fixed/50 text-on-tertiary-fixed-variant font-label-sm text-label-sm">申购确认文件</span>
+</div>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">大湾区稳健增长私募基金 SPC · 发布于 2026-11-18 15:00 HKT</p>
+</div>
+</div>
+<div class="flex justify-end pt-2 border-t border-surface-container">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md active:scale-95 transition-all duration-150" onclick="openPreview('申购确认单_SUB-20261115-0042.pdf')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>安全预览 / 下载</span>
+</button>
+</div>
+</article>
+<!-- Row 4 -->
+<article class="doc-card bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40 flex flex-col gap-3 transition-all duration-150" data-category="基金发行文件">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<h2 class="font-label-lg text-label-lg text-on-surface font-semibold break-all leading-snug">私募配售备忘录 (PPM) V2.1.pdf</h2>
+<div class="mt-1.5 flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">基金发行文件</span>
+</div>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">大湾区稳健增长私募基金 SPC · 2026-10-01 HKT</p>
+</div>
+</div>
+<div class="flex justify-end pt-2 border-t border-surface-container">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md active:scale-95 transition-all duration-150" onclick="openPreview('私募配售备忘录 (PPM) V2.1.pdf')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span>安全预览 / 下载</span>
+</button>
+</div>
+</article>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden py-12 flex flex-col items-center justify-center text-center gap-2" id="empty-state">
+<span class="material-symbols-outlined text-[40px] text-outline-variant">folder_off</span>
+<p class="font-body-md text-body-md text-on-surface-variant">该分类下暂无受控文件</p>
+</div>
+<!-- 4. Security Notice Footer -->
+<footer class="mt-4 px-2 py-3 flex items-start justify-center gap-1.5 text-center">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant/70 shrink-0 mt-0.5">verified_user</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant/80 leading-relaxed">所有文件均通过临时签名链接受控访问，无公开静态 URL，不叠加前端动态水印。</p>
+</footer>
+</main>
+<!-- 5. WeUI Bottom Tab Bar (4 Tabs, Zero Badges) -->
+<nav aria-label="底部导航" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[375px] bg-surface-container-lowest shadow-[0_-4px_16px_rgba(15,37,55,0.04)] z-40">
+<div class="grid grid-cols-4 h-16 items-center">
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[22px]">assignment_ind</span>
+<span class="font-label-sm text-label-sm">资料</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[22px]">swap_horiz</span>
+<span class="font-label-sm text-label-sm">交易</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[22px]">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">投资</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-primary font-bold" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">folder</span>
+<span class="font-label-sm text-label-sm font-bold">文件</span>
+</a>
+</div>
+</nav>
+<!-- Controlled Preview Toast / Modal -->
+<div class="fixed inset-x-0 bottom-20 mx-auto w-[343px] bg-primary-container text-on-primary px-4 py-3 rounded-xl shadow-[0_8px_24px_rgba(15,37,55,0.16)] flex items-center justify-between gap-3 opacity-0 pointer-events-none transition-all duration-200 z-50" id="preview-toast">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim shrink-0">lock_open</span>
+<div class="min-w-0">
+<p class="font-label-md text-label-md truncate" id="toast-filename">正在获取临时签名链接...</p>
+<p class="font-body-sm text-body-sm text-on-primary-container">有效期 5 分钟 · 受控访问</p>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Category Tab Filtering
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const docCards = document.querySelectorAll('.doc-card');
+    const emptyState = document.getElementById('empty-state');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selectedCategory = btn.getAttribute('data-category');
+
+        // Update active tab styling
+        tabButtons.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+
+        // Filter cards
+        let visibleCount = 0;
+        docCards.forEach(card => {
+          const cardCategory = card.getAttribute('data-category');
+          if (selectedCategory === '全部' || cardCategory === selectedCategory) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        // Toggle empty state
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      });
+    });
+
+    // Controlled Preview Feedback
+    let toastTimer;
+    function openPreview(filename) {
+      const toast = document.getElementById('preview-toast');
+      const toastFilename = document.getElementById('toast-filename');
+      toastFilename.textContent = '已生成受控链接：' + filename;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+  </script>
+</body></html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>A-04 基金管理列表页 - 香港私募基金投资者生命周期管理系统</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed": "#281800",
+            "secondary": "#775928",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "tertiary-fixed": "#9bf5c1",
+            "on-tertiary": "#ffffff",
+            "surface-container-high": "#e6e8ea",
+            "secondary-fixed-dim": "#e8c086",
+            "tertiary": "#001207",
+            "surface-variant": "#e0e3e5",
+            "on-primary-fixed": "#061d2f",
+            "on-error-container": "#93000a",
+            "surface": "#f8f9fb",
+            "inverse-surface": "#2d3133",
+            "on-tertiary-fixed-variant": "#005232",
+            "secondary-container": "#ffd79b",
+            "secondary-fixed": "#ffdeae",
+            "surface-container-highest": "#e0e3e5",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-background": "#191c1e",
+            "outline": "#74777d",
+            "on-primary-fixed-variant": "#34495c",
+            "inverse-on-surface": "#eff1f3",
+            "surface-container-low": "#f2f4f6",
+            "surface-tint": "#4c6075",
+            "on-tertiary-container": "#419b6d",
+            "on-secondary-container": "#7a5c2b",
+            "on-secondary": "#ffffff",
+            "tertiary-container": "#002a17",
+            "primary-fixed-dim": "#b3c9e0",
+            "inverse-primary": "#b3c9e0",
+            "surface-dim": "#d8dadc",
+            "surface-container": "#eceef0",
+            "outline-variant": "#c3c7cd",
+            "on-primary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-primary-container": "#788da3",
+            "on-tertiary-fixed": "#002111",
+            "primary": "#000f1d",
+            "surface-bright": "#f8f9fb",
+            "on-surface-variant": "#43474c",
+            "on-surface": "#191c1e",
+            "primary-fixed": "#cfe5fd",
+            "primary-container": "#0f2537",
+            "background": "#f8f9fb",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#5d4213"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "body-lg": [
+              "Noto Sans"
+            ],
+            "body-sm": [
+              "Noto Sans"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Noto Sans"
+            ],
+            "body-md": [
+              "Noto Sans"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Noto Sans"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Noto Sans"
+            ]
+          },
+          "fontSize": {
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-sm": [
+              "17px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: "Noto Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex">
+<!-- Left Fixed Sidebar (220px) -->
+<aside class="fixed inset-y-0 left-0 w-[220px] bg-primary-container text-on-primary flex flex-col justify-between z-30 select-none">
+<div>
+<!-- Brand Header -->
+<div class="h-16 px-5 flex items-center border-b border-on-primary-fixed-variant">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">account_balance</span>
+<span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">私募基金后台</span>
+</div>
+</div>
+<!-- 6 Navigation Items (Zero badges) -->
+<nav aria-label="主导航" class="px-3 py-4 space-y-1">
+<a aria-current="page" class="flex items-center gap-3 px-3 h-[44px] rounded bg-on-primary-fixed-variant text-on-primary font-semibold transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">assured_workload</span>
+<span>基金</span>
+</a>
+<a class="flex items-center gap-3 px-3 h-[44px] rounded text-primary-fixed-dim hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>客户</span>
+</a>
+<a class="flex items-center gap-3 px-3 h-[44px] rounded text-primary-fixed-dim hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle_outline</span>
+<span>申购</span>
+</a>
+<a class="flex items-center gap-3 px-3 h-[44px] rounded text-primary-fixed-dim hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">remove_circle_outline</span>
+<span>赎回</span>
+</a>
+<a class="flex items-center gap-3 px-3 h-[44px] rounded text-primary-fixed-dim hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>份额</span>
+</a>
+<a class="flex items-center gap-3 px-3 h-[44px] rounded text-primary-fixed-dim hover:bg-on-primary-fixed-variant hover:text-on-primary transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>NAV</span>
+</a>
+</nav>
+</div>
+<!-- Footer Version -->
+<div class="px-5 py-4 border-t border-on-primary-fixed-variant">
+<p class="font-label-sm text-label-sm text-on-primary-container tabular-nums">HK PE Lifecycle v2.4</p>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="flex-1 ml-[220px] min-w-0 flex flex-col min-h-screen">
+<!-- Top Breadcrumb & Role Bar -->
+<header class="sticky top-0 z-20 h-16 bg-surface-container-lowest border-b border-outline-variant px-8 flex items-center justify-between">
+<div class="flex items-center gap-2 font-body-md text-body-md">
+<span class="text-on-surface-variant">基金管理</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-semibold">基金列表</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 font-body-md text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary-container">verified_user</span>
+<span>张伟明 · L3 关键结果维护</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<button class="inline-flex items-center gap-1.5 px-3 h-[36px] rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-150 font-label-md text-label-md" type="button">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span>安全登出</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 px-8 py-6 max-w-[1220px] w-full">
+<!-- Page Title -->
+<div class="mb-5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">基金列表</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">管理香港私募基金产品主数据、份额类别、投资者可见性策略及交易状态。</p>
+</div>
+<!-- Toolbar -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 mb-4 flex flex-wrap items-center justify-between gap-4">
+<div class="flex flex-wrap items-center gap-3">
+<!-- 基金状态 dropdown -->
+<div class="flex items-center gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant whitespace-nowrap" for="statusFilter">基金状态</label>
+<select class="h-[44px] min-w-[180px] rounded border border-outline-variant bg-surface-container-lowest px-3 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0" id="statusFilter">
+<option value="全部">全部</option>
+<option value="正常">正常</option>
+<option value="暂停申购">暂停申购</option>
+<option value="暂停赎回">暂停赎回</option>
+<option value="暂停全部交易">暂停全部交易</option>
+<option value="关闭">关闭</option>
+</select>
+</div>
+<!-- 关键词搜索 input -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+<input class="h-[44px] w-[260px] rounded border border-outline-variant bg-surface-container-lowest pl-9 pr-3 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-0" id="keywordSearch" placeholder="基金名称 / 代码" type="text"/>
+</div>
+</div>
+<!-- Right Primary CTA -->
+<button class="inline-flex items-center gap-1.5 h-[44px] px-5 rounded bg-primary-container text-on-primary hover:bg-primary transition-colors duration-150 font-label-lg text-label-lg" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>新建基金</span>
+</button>
+</div>
+<!-- Institutional Funds Data Table -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse tabular-nums">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant">基金名称与代码</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant">基金状态</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant">份额类别数</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant">可见性策略</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant">最新有效 NAV 日期 (HKT)</th>
+<th class="py-3.5 px-4 font-label-md text-label-md text-on-surface-variant text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md text-body-md" id="fundsTableBody">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-search="大湾区稳健增长私募基金 SPC FUND-HK-2024-01" data-status="正常">
+<td class="py-4 px-4">
+<div class="font-medium text-on-surface">大湾区稳健增长私募基金 SPC</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">FUND-HK-2024-01</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">正常</span>
+</td>
+<td class="py-4 px-4 text-on-surface">3 类 (USD/HKD)</td>
+<td class="py-4 px-4 text-on-surface-variant">仅已准入投资者可见</td>
+<td class="py-4 px-4 text-on-surface">2026-12-09 HKT</td>
+<td class="py-4 px-4 text-right">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container hover:underline" href="#">
+<span>详情与配置</span>
+</a>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-search="亚太绝对收益多策略基金 FUND-HK-2025-02" data-status="正常">
+<td class="py-4 px-4">
+<div class="font-medium text-on-surface">亚太绝对收益多策略基金</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">FUND-HK-2025-02</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">正常</span>
+</td>
+<td class="py-4 px-4 text-on-surface">1 类 (USD)</td>
+<td class="py-4 px-4 text-on-surface-variant">仅已准入投资者可见</td>
+<td class="py-4 px-4 text-on-surface">2026-12-09 HKT</td>
+<td class="py-4 px-4 text-right">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container hover:underline" href="#">
+<span>详情与配置</span>
+</a>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-search="香港精选债券机会基金 FUND-HK-2023-08" data-status="暂停申购">
+<td class="py-4 px-4">
+<div class="font-medium text-on-surface">香港精选债券机会基金</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">FUND-HK-2023-08</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant">暂停申购</span>
+</td>
+<td class="py-4 px-4 text-on-surface">2 类 (HKD/USD)</td>
+<td class="py-4 px-4 text-on-surface-variant">仅已准入投资者可见</td>
+<td class="py-4 px-4 text-on-surface">2026-12-08 HKT</td>
+<td class="py-4 px-4 text-right">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container hover:underline" href="#">
+<span>详情与配置</span>
+</a>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150" data-search="大中华科技成长机会基金 FUND-HK-2021-05" data-status="关闭">
+<td class="py-4 px-4">
+<div class="font-medium text-on-surface">大中华科技成长机会基金</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">FUND-HK-2021-05</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant">关闭</span>
+</td>
+<td class="py-4 px-4 text-on-surface">1 类 (USD)</td>
+<td class="py-4 px-4 text-on-surface-variant">仅既有持仓投资者可见</td>
+<td class="py-4 px-4 text-on-surface">2026-11-30 HKT</td>
+<td class="py-4 px-4 text-right">
+<a class="inline-flex items-center gap-1 font-label-md text-label-md text-primary-container hover:underline" href="#">
+<span>详情与配置</span>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden py-12 px-4 text-center" id="emptyState">
+<p class="font-body-md text-body-md text-on-surface-variant">未找到符合条件的基金记录。</p>
+</div>
+</div>
+<!-- Subtle Footnote -->
+<p class="mt-3 font-body-sm text-body-sm text-on-surface-variant">注：暂停或关闭基金不影响既有投资者持仓与历史查询。</p>
+</main>
+<!-- Institutional Footer -->
+<footer class="mt-auto bg-surface border-t border-outline-variant px-8 py-4">
+<div class="max-w-[1220px] flex flex-wrap items-center justify-between gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 Hong Kong Private Equity Fund Management. All rights reserved.</p>
+<div class="flex items-center gap-6 font-label-sm text-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors duration-150" href="#">SFC Compliance</a>
+<a class="hover:text-primary transition-colors duration-150" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors duration-150" href="#">IT Security</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+    (function () {
+      const statusFilter = document.getElementById('statusFilter');
+      const keywordSearch = document.getElementById('keywordSearch');
+      const tableBody = document.getElementById('fundsTableBody');
+      const emptyState = document.getElementById('emptyState');
+      const rows = Array.from(tableBody.querySelectorAll('tr'));
+
+      function filterRows() {
+        const selectedStatus = statusFilter.value;
+        const query = keywordSearch.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+          const rowStatus = row.getAttribute('data-status');
+          const rowSearch = row.getAttribute('data-search').toLowerCase();
+
+          const matchesStatus = selectedStatus === '全部' || rowStatus === selectedStatus;
+          const matchesQuery = !query || rowSearch.includes(query);
+
+          if (matchesStatus && matchesQuery) {
+            row.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      statusFilter.addEventListener('change', filterRows);
+      keywordSearch.addEventListener('input', filterRows);
+    })();
+  </script>
+</body></html>

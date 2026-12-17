@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>赎回申请列表 - 私募基金销售端后台</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-background": "#191c1e",
+            "on-tertiary-fixed-variant": "#005232",
+            "outline": "#74777d",
+            "primary-fixed": "#cfe5fd",
+            "inverse-primary": "#b3c9e0",
+            "surface-tint": "#4c6075",
+            "surface-container-highest": "#e0e3e5",
+            "tertiary-fixed": "#9bf5c1",
+            "secondary": "#775928",
+            "on-error-container": "#93000a",
+            "tertiary": "#001207",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "surface-bright": "#f8f9fb",
+            "surface-container": "#eceef0",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#419b6d",
+            "outline-variant": "#c3c7cd",
+            "secondary-fixed": "#ffdeae",
+            "inverse-on-surface": "#eff1f3",
+            "on-primary": "#ffffff",
+            "background": "#f8f9fb",
+            "surface-container-high": "#e6e8ea",
+            "surface-dim": "#d8dadc",
+            "error": "#ba1a1a",
+            "tertiary-container": "#002a17",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary-fixed": "#281800",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#f8f9fb",
+            "inverse-surface": "#2d3133",
+            "on-surface-variant": "#43474c",
+            "secondary-container": "#ffd79b",
+            "primary-fixed-dim": "#b3c9e0",
+            "on-secondary-fixed-variant": "#5d4213",
+            "primary-container": "#0f2537",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#002111",
+            "on-surface": "#191c1e",
+            "on-secondary-container": "#7a5c2b",
+            "secondary-fixed-dim": "#e8c086",
+            "on-primary-fixed": "#061d2f",
+            "primary": "#000f1d",
+            "on-primary-fixed-variant": "#34495c",
+            "surface-variant": "#e0e3e5",
+            "on-primary-container": "#788da3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "display-lg-mobile": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "label-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-lg-mobile": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "display-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-lg": ["Inter", "Noto Sans SC", "sans-serif"],
+            "body-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex">
+<!-- 左侧固定导航栏 (220px, 深海军蓝 bg-primary-container) -->
+<aside class="w-[220px] shrink-0 bg-primary-container text-on-primary flex flex-col justify-between min-h-screen sticky top-0 h-screen select-none">
+<div>
+<!-- 顶部品牌标识 -->
+<div class="h-14 px-space-lg flex items-center">
+<span class="font-label-lg text-label-lg font-bold tracking-tight text-on-primary">私募基金销售端后台</span>
+</div>
+<!-- 菜单项 (V2.1 顺序: 基金、客户、申购、赎回、份额、NAV) -->
+<nav aria-label="主导航" class="mt-space-md px-space-sm space-y-space-xs">
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+<span>基金</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>客户</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+<span>申购</span>
+</a>
+<!-- 当前高亮激活态: 赎回 -->
+<a aria-current="page" class="flex items-center gap-3 px-space-md py-2.5 rounded-lg bg-on-primary-fixed-variant text-on-primary font-semibold transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">currency_exchange</span>
+<span>赎回</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>份额</span>
+</a>
+<a class="flex items-center gap-3 px-space-md py-2.5 rounded-lg text-on-primary-container hover:text-on-primary hover:bg-on-primary-fixed-variant/40 transition-colors font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span>NAV</span>
+</a>
+</nav>
+</div>
+<!-- 底部版本标识 -->
+<div class="px-space-lg py-space-md">
+<span class="font-label-sm text-label-sm text-on-primary-container">Meridian V2.1</span>
+</div>
+</aside>
+<!-- 右侧主工作区 -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- 顶部面包屑与角色栏 -->
+<header class="h-14 bg-surface-container-lowest px-space-xl flex items-center justify-between sticky top-0 z-30 shadow-[0_1px_2px_rgba(15,37,55,0.04)]">
+<!-- 左侧面包屑 -->
+<nav aria-label="面包屑" class="flex items-center gap-2 font-label-md text-label-md">
+<span class="text-on-surface-variant">赎回管理</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-semibold">赎回申请列表</span>
+</nav>
+<!-- 右侧角色与登出 -->
+<div class="flex items-center gap-space-md font-label-md text-label-md">
+<span class="text-on-surface">张伟明 · L3 关键结果维护</span>
+<span class="text-outline-variant">|</span>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-1" type="button">
+<span>安全登出</span>
+</button>
+</div>
+</header>
+<!-- 主内容区 -->
+<main class="flex-1 p-space-xl max-w-[1220px] w-full mx-auto space-y-space-lg">
+<!-- 页面标题 -->
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">赎回申请列表</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">管理与复核香港私募基金投资者赎回申请状态及关键结果</p>
+</div>
+<!-- 筛选工具栏 -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-space-lg">
+<div class="grid grid-cols-12 gap-space-md items-end">
+<!-- 当前状态下拉框 -->
+<div class="col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="filter-status">当前状态</label>
+<select class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="filter-status">
+<option selected="" value="all">全部</option>
+<option value="已提交">已提交</option>
+<option value="处理中">处理中</option>
+<option value="已确认">已确认</option>
+<option value="未完成">未完成</option>
+<option value="已拒绝">已拒绝</option>
+<option value="已撤回">已撤回</option>
+</select>
+</div>
+<!-- 基金产品下拉框 -->
+<div class="col-span-3">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="filter-fund">基金产品</label>
+<select class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="filter-fund">
+<option selected="" value="all">全部基金</option>
+<option value="大湾区稳健增长 SPC">大湾区稳健增长 SPC</option>
+<option value="亚太绝对收益基金">亚太绝对收益基金</option>
+</select>
+</div>
+<!-- 关键词搜索框 -->
+<div class="col-span-3">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="filter-keyword">关键词</label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest pl-9 pr-3 py-2 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="filter-keyword" placeholder="投资者姓名 / 申请编号" type="text"/>
+</div>
+</div>
+<!-- 更新时间范围 (HKT) -->
+<div class="col-span-3">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="filter-date">更新时间范围 (HKT)</label>
+<input class="w-full rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body-md text-body-md text-on-surface placeholder:text-outline tabular-nums focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="filter-date" placeholder="mm/dd/yyyy - mm/dd/yyyy" type="text"/>
+</div>
+<!-- 右侧重置筛选按钮 -->
+<div class="col-span-1 flex justify-end">
+<button class="w-full px-3 py-2 rounded-lg border border-primary-container text-primary-container hover:bg-surface-container-low font-label-lg text-label-lg transition-colors whitespace-nowrap" id="btn-reset" type="button">
+              重置筛选
+            </button>
+</div>
+</div>
+</section>
+<!-- V2.1 赎回申请数据表格 -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/50">
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold whitespace-nowrap">申请编号</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold whitespace-nowrap">客户</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold whitespace-nowrap">基金与份额类别</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold whitespace-nowrap text-right">申请赎回份额/金额</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold whitespace-nowrap">当前状态</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold whitespace-nowrap">提交时间 (HKT)</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold whitespace-nowrap">最近更新 (HKT)</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant font-semibold whitespace-nowrap text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40" id="redemption-tbody">
+<!-- 第 1 行 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-fund="大湾区稳健增长 SPC" data-search="RED-20261217-0031 陈志明" data-status="已提交">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium tabular-nums whitespace-nowrap">RED-20261217-0031</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">陈志明 (个人)</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">大湾区稳健增长 SPC · A类</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface tabular-nums text-right whitespace-nowrap">5,000.0000 份</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-primary-fixed text-on-primary-fixed-variant">已提交</span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">2026-12-17 09:45 HKT</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">2026-12-17 09:45 HKT</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<a class="font-label-lg text-label-lg text-primary-container hover:underline font-medium" href="#">核查与处理</a>
+</td>
+</tr>
+<!-- 第 2 行 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-fund="亚太绝对收益基金" data-search="RED-20261215-0029 鼎盛资本控股" data-status="处理中">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium tabular-nums whitespace-nowrap">RED-20261215-0029</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">鼎盛资本控股 (机构)</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">亚太绝对收益基金 · I类</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface tabular-nums text-right whitespace-nowrap">USD 200,000.00</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-secondary-container text-on-secondary-fixed-variant">处理中</span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">2026-12-15 14:20 HKT</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">2026-12-16 11:00 HKT</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<a class="font-label-lg text-label-lg text-primary-container hover:underline font-medium" href="#">录入确认结果</a>
+</td>
+</tr>
+<!-- 第 3 行 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-fund="大湾区稳健增长 SPC" data-search="RED-20261125-0021 林嘉欣" data-status="已确认">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium tabular-nums whitespace-nowrap">RED-20261125-0021</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">林嘉欣 (个人)</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">大湾区稳健增长 SPC · B类</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface tabular-nums text-right whitespace-nowrap">3,000.0000 份</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-tertiary-fixed text-on-tertiary-fixed-variant">已确认</span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">2026-11-25 11:00 HKT</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">2026-11-28 16:30 HKT</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<a class="font-label-lg text-label-lg text-primary-container hover:underline font-medium" href="#">查看详情</a>
+</td>
+</tr>
+<!-- 第 4 行 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors" data-fund="大湾区稳健增长 SPC" data-search="RED-20261110-0016 王立德" data-status="已拒绝">
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface font-medium tabular-nums whitespace-nowrap">RED-20261110-0016</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">王立德 (个人)</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface whitespace-nowrap">大湾区稳健增长 SPC · A类</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface tabular-nums text-right whitespace-nowrap">2,000.0000 份</td>
+<td class="py-3.5 px-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-md text-label-md bg-error-container text-on-error-container">已拒绝</span>
+</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">2026-11-10 10:15 HKT</td>
+<td class="py-3.5 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">2026-11-10 15:00 HKT</td>
+<td class="py-3.5 px-4 text-right whitespace-nowrap">
+<a class="font-label-lg text-label-lg text-primary-container hover:underline font-medium" href="#">查看详情</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- 底部表格分页 -->
+<div class="px-4 py-3 border-t border-outline-variant/40 flex items-center justify-between bg-surface-container-lowest">
+<div class="font-body-sm text-body-sm text-on-surface-variant tabular-nums" id="pagination-info">
+            共 4 条记录，第 1 / 1 页
+          </div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/60 font-label-md text-label-md text-outline cursor-not-allowed bg-surface-container-low" disabled="" type="button">
+              上一页
+            </button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant/60 font-label-md text-label-md text-outline cursor-not-allowed bg-surface-container-low" disabled="" type="button">
+              下一页
+            </button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+    (function () {
+      const statusSelect = document.getElementById('filter-status');
+      const fundSelect = document.getElementById('filter-fund');
+      const keywordInput = document.getElementById('filter-keyword');
+      const dateInput = document.getElementById('filter-date');
+      const resetBtn = document.getElementById('btn-reset');
+      const tbody = document.getElementById('redemption-tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const paginationInfo = document.getElementById('pagination-info');
+
+      function applyFilters() {
+        const statusVal = statusSelect.value;
+        const fundVal = fundSelect.value;
+        const keywordVal = keywordInput.value.trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+          const rowStatus = row.getAttribute('data-status');
+          const rowFund = row.getAttribute('data-fund');
+          const rowSearch = (row.getAttribute('data-search') || '').toLowerCase();
+
+          const matchStatus = statusVal === 'all' || rowStatus === statusVal;
+          const matchFund = fundVal === 'all' || rowFund === fundVal;
+          const matchKeyword = !keywordVal || rowSearch.includes(keywordVal);
+
+          if (matchStatus && matchFund && matchKeyword) {
+            row.style.display = '';
+            visibleCount++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        paginationInfo.textContent = `共 ${visibleCount} 条记录，第 1 / 1 页`;
+      }
+
+      statusSelect.addEventListener('change', applyFilters);
+      fundSelect.addEventListener('change', applyFilters);
+      keywordInput.addEventListener('input', applyFilters);
+
+      resetBtn.addEventListener('click', () => {
+        statusSelect.value = 'all';
+        fundSelect.value = 'all';
+        keywordInput.value = '';
+        dateInput.value = '';
+        applyFilters();
+      });
+    })();
+  </script>
+</body></html>

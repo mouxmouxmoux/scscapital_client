@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>注册投资者账户</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#419b6d",
+            "surface-container-high": "#e6e8ea",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#005232",
+            "tertiary": "#001207",
+            "on-primary-fixed-variant": "#34495c",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "surface-tint": "#4c6075",
+            "on-secondary-fixed-variant": "#5d4213",
+            "secondary-container": "#ffd79b",
+            "secondary-fixed": "#ffdeae",
+            "surface": "#f8f9fb",
+            "primary-container": "#0f2537",
+            "surface-dim": "#d8dadc",
+            "primary-fixed-dim": "#b3c9e0",
+            "surface-bright": "#f8f9fb",
+            "inverse-on-surface": "#eff1f3",
+            "outline-variant": "#c3c7cd",
+            "surface-container-low": "#f2f4f6",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-primary-container": "#788da3",
+            "tertiary-container": "#002a17",
+            "primary-fixed": "#cfe5fd",
+            "outline": "#74777d",
+            "surface-container-highest": "#e0e3e5",
+            "on-tertiary": "#ffffff",
+            "primary": "#000f1d",
+            "on-error-container": "#93000a",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#775928",
+            "on-background": "#191c1e",
+            "surface-container": "#eceef0",
+            "inverse-primary": "#b3c9e0",
+            "secondary-fixed-dim": "#e8c086",
+            "on-tertiary-fixed": "#002111",
+            "on-secondary-container": "#7a5c2b",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#061d2f",
+            "surface-variant": "#e0e3e5",
+            "inverse-surface": "#2d3133",
+            "on-secondary-fixed": "#281800",
+            "on-error": "#ffffff",
+            "background": "#f8f9fb",
+            "on-surface-variant": "#43474c",
+            "tertiary-fixed": "#9bf5c1",
+            "on-surface": "#191c1e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Noto Sans"],
+            "headline-lg-mobile": ["Noto Sans"],
+            "label-sm": ["Inter"],
+            "headline-sm": ["Noto Sans"],
+            "display-lg": ["Noto Sans"],
+            "body-md": ["Noto Sans"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Noto Sans"],
+            "headline-md": ["Noto Sans"],
+            "label-md": ["Inter"],
+            "body-lg": ["Noto Sans"],
+            "display-lg-mobile": ["Noto Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: "Noto Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col items-center">
+<!-- Mobile 375px-first container -->
+<div class="w-full max-w-[430px] min-h-screen bg-surface flex flex-col relative">
+<!-- 1. Light Native Top Bar -->
+<header class="sticky top-0 z-50 flex items-center justify-between w-full px-margin h-14 bg-surface-container-lowest">
+<button aria-label="返回" class="w-9 h-9 -ml-2 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface absolute left-1/2 -translate-x-1/2 whitespace-nowrap">
+        注册投资者账户
+      </h1>
+<!-- WeChat Capsule Button (··· | ⊙) -->
+<div class="flex items-center h-8 px-2.5 rounded-full border border-outline-variant/60 bg-surface-container-lowest/90 gap-2 select-none">
+<span class="text-on-surface text-[14px] leading-none tracking-widest font-bold">···</span>
+<span class="w-[1px] h-3.5 bg-outline-variant/60"></span>
+<span class="w-4 h-4 rounded-full border-[1.5px] border-on-surface flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface"></span>
+</span>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 px-margin pt-space-md pb-36 space-y-space-lg">
+<!-- 2. Investor Type Selector (Large Radio Cards) -->
+<section aria-labelledby="investor-type-heading">
+<div class="flex items-center justify-between mb-space-sm">
+<h2 class="font-label-md text-label-md text-on-surface-variant" id="investor-type-heading">
+            选择投资者身份
+          </h2>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-container/40 px-2 py-0.5 rounded">
+            专业投资者认证
+          </span>
+</div>
+<div aria-label="投资者类型" class="grid grid-cols-1 gap-space-sm" role="radiogroup">
+<!-- Card 1 (Selected by default) -->
+<button aria-checked="true" class="investor-card text-left w-full p-space-md rounded-xl bg-surface-container-lowest border-2 border-primary-container transition-all duration-150 flex items-center justify-between active:scale-[0.99]" data-investor-card="individual" role="radio" type="button">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">个人投资者</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                自然人专业投资者（PI）
+              </p>
+</div>
+<span class="card-check material-symbols-outlined text-primary-container text-[22px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<!-- Card 2 (Unselected) -->
+<button aria-checked="false" class="investor-card text-left w-full p-space-md rounded-xl bg-surface-container-lowest border border-outline-variant/50 transition-all duration-150 flex items-center justify-between active:scale-[0.99]" data-investor-card="institutional" role="radio" type="button">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg font-semibold text-on-surface">机构投资者</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                法团 / 合伙企业 / 信托
+              </p>
+</div>
+<span class="card-check w-[20px] h-[20px] rounded-full border border-outline-variant flex-shrink-0"></span>
+</button>
+</div>
+</section>
+<!-- 3. V2.1 Account Registration Form Card (WeUI Grouped Cells) -->
+<section aria-labelledby="form-heading">
+<h2 class="font-label-md text-label-md text-on-surface-variant mb-space-sm" id="form-heading">
+          账户信息设置
+        </h2>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 overflow-hidden divide-y divide-outline-variant/30">
+<!-- Cell 1: 电子邮箱（必填） -->
+<div class="p-space-md space-y-1.5">
+<label class="flex items-center justify-between font-label-lg text-label-lg text-on-surface" for="email-input">
+<span>电子邮箱<span class="text-error ml-0.5">*</span></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">用于接收合同</span>
+</label>
+<input class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant/60 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="email-input" placeholder="zm.chen@example.hk" type="email" value="zm.chen@example.hk"/>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed pt-0.5">
+              该邮箱须完成验证，并作为后续接收 DocuSign 加密认购合同的默认邮箱。
+            </p>
+</div>
+<!-- Cell 2: 邮箱验证码（必填） -->
+<div class="p-space-md space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface" for="otp-input">
+              邮箱验证码<span class="text-error ml-0.5">*</span>
+</label>
+<div class="flex items-center gap-2">
+<input class="flex-1 min-w-0 px-3 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant/60 font-body-md text-body-md text-on-surface tabular-nums tracking-widest placeholder:tracking-normal placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="otp-input" inputmode="numeric" maxlength="6" placeholder="请输入 6 位验证码" type="text"/>
+<button class="shrink-0 px-3.5 py-2.5 rounded-lg border border-primary-container text-primary-container font-label-md text-label-md font-semibold hover:bg-surface-container active:scale-95 transition-all whitespace-nowrap" id="send-otp-btn" type="button">
+                获取邮箱验证码
+              </button>
+</div>
+</div>
+<!-- Cell 3: 设置登录密码（必填） -->
+<div class="p-space-md space-y-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="password-input">
+              设置登录密码<span class="text-error ml-0.5">*</span>
+</label>
+<div class="relative">
+<input class="w-full pl-3 pr-10 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant/60 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="password-input" placeholder="请输入登录密码" type="password"/>
+<button aria-label="切换密码显示" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-full" data-toggle-pw="password-input" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+<!-- Real-time password strength bar -->
+<div class="space-y-1 pt-0.5">
+<div class="grid grid-cols-3 gap-1.5 h-1.5">
+<div class="rounded-full bg-surface-container-high transition-colors duration-200" id="strength-bar-1"></div>
+<div class="rounded-full bg-surface-container-high transition-colors duration-200" id="strength-bar-2"></div>
+<div class="rounded-full bg-surface-container-high transition-colors duration-200" id="strength-bar-3"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">至少 8 位，含大小写字母与数字</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="strength-label"></span>
+</div>
+</div>
+</div>
+<!-- Cell 4: 确认密码（必填） -->
+<div class="p-space-md space-y-1.5">
+<label class="block font-label-lg text-label-lg text-on-surface" for="confirm-password-input">
+              确认密码<span class="text-error ml-0.5">*</span>
+</label>
+<div class="relative">
+<input class="w-full pl-3 pr-10 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant/60 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="confirm-password-input" placeholder="请再次输入登录密码" type="password"/>
+<button aria-label="切换确认密码显示" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-full" data-toggle-pw="confirm-password-input" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Cell 5: 手机号码（选填） -->
+<div class="p-space-md space-y-1.5">
+<label class="flex items-center gap-2 font-label-lg text-label-lg text-on-surface" for="phone-input">
+<span>手机号码</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">选填</span>
+</label>
+<div class="flex items-center gap-2">
+<select aria-label="国家或地区区号" class="w-[96px] shrink-0 px-2.5 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant/60 font-body-md text-body-md text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container" id="phone-prefix">
+<option value="+852">+852</option>
+<option value="+86">+86</option>
+</select>
+<input class="flex-1 min-w-0 px-3 py-2.5 rounded-lg bg-surface-container-low/60 border border-outline-variant/60 font-body-md text-body-md text-on-surface tabular-nums placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" id="phone-input" inputmode="tel" placeholder="请输入手机号码" type="tel"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Compliance Checkbox -->
+<section class="pt-1">
+<label class="flex items-start gap-2.5 cursor-pointer select-none">
+<input class="mt-0.5 w-4 h-4 rounded border-outline text-primary-container focus:ring-primary-container" id="compliance-checkbox" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            我已阅读并同意<a class="text-primary-container font-medium underline underline-offset-2" href="#user-agreement">《用户协议》</a><a class="text-primary-container font-medium underline underline-offset-2" href="#privacy">《隐私声明》</a>及<a class="text-primary-container font-medium underline underline-offset-2" href="#pi-declaration">专业投资者（PI）身份声明</a>
+</span>
+</label>
+</section>
+</main>
+<!-- Sticky Footer CTA -->
+<footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface-container-lowest/95 backdrop-blur-md px-margin pt-3 pb-5 shadow-[0_-4px_16px_rgba(15,37,55,0.06)] z-40">
+<button class="w-full py-3 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold hover:opacity-95 active:scale-[0.99] transition-all duration-150" id="submit-btn" type="button">
+        创建账户
+      </button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-2">
+        所有时间均以香港时间 HKT 为准
+      </p>
+</footer>
+</div>
+<script>
+    // 1. Investor Type Radio Card Selection
+    const investorCards = document.querySelectorAll('.investor-card');
+    investorCards.forEach(card => {
+      card.addEventListener('click', () => {
+        investorCards.forEach(c => {
+          c.setAttribute('aria-checked', 'false');
+          c.classList.remove('border-2', 'border-primary-container');
+          c.classList.add('border', 'border-outline-variant/50');
+          const oldCheck = c.querySelector('.card-check');
+          const emptyCircle = document.createElement('span');
+          emptyCircle.className = 'card-check w-[20px] h-[20px] rounded-full border border-outline-variant flex-shrink-0';
+          oldCheck.replaceWith(emptyCircle);
+        });
+
+        card.setAttribute('aria-checked', 'true');
+        card.classList.remove('border', 'border-outline-variant/50');
+        card.classList.add('border-2', 'border-primary-container');
+        const oldCheck = card.querySelector('.card-check');
+        const filledCheck = document.createElement('span');
+        filledCheck.className = 'card-check material-symbols-outlined text-primary-container text-[22px]';
+        filledCheck.style.fontVariationSettings = "'FILL' 1";
+        filledCheck.textContent = 'check_circle';
+        oldCheck.replaceWith(filledCheck);
+      });
+    });
+
+    // 2. Password Visibility Toggle
+    document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-toggle-pw');
+        const input = document.getElementById(targetId);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = 'visibility';
+        } else {
+          input.type = 'password';
+          icon.textContent = 'visibility_off';
+        }
+      });
+    });
+
+    // 3. Real-time Password Strength Meter
+    const pwInput = document.getElementById('password-input');
+    const bar1 = document.getElementById('strength-bar-1');
+    const bar2 = document.getElementById('strength-bar-2');
+    const bar3 = document.getElementById('strength-bar-3');
+    const strengthLabel = document.getElementById('strength-label');
+
+    pwInput.addEventListener('input', () => {
+      const val = pwInput.value;
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[a-z]/.test(val) && /[A-Z]/.test(val)) score++;
+      if (/\d/.test(val)) score++;
+
+      bar1.className = 'rounded-full transition-colors duration-200 ' + (score >= 1 ? (score === 1 ? 'bg-error' : score === 2 ? 'bg-secondary' : 'bg-on-tertiary-container') : 'bg-surface-container-high');
+      bar2.className = 'rounded-full transition-colors duration-200 ' + (score >= 2 ? (score === 2 ? 'bg-secondary' : 'bg-on-tertiary-container') : 'bg-surface-container-high');
+      bar3.className = 'rounded-full transition-colors duration-200 ' + (score >= 3 ? 'bg-on-tertiary-container' : 'bg-surface-container-high');
+
+      if (!val.length) {
+        strengthLabel.textContent = '';
+      } else if (score <= 1) {
+        strengthLabel.textContent = '弱';
+        strengthLabel.className = 'font-label-sm text-label-sm text-error';
+      } else if (score === 2) {
+        strengthLabel.textContent = '中';
+        strengthLabel.className = 'font-label-sm text-label-sm text-secondary';
+      } else {
+        strengthLabel.textContent = '强';
+        strengthLabel.className = 'font-label-sm text-label-sm text-on-tertiary-container';
+      }
+    });
+
+    // 4. Verification Code Countdown
+    const otpBtn = document.getElementById('send-otp-btn');
+    let countdown = 0;
+    otpBtn.addEventListener('click', () => {
+      if (countdown > 0) return;
+      countdown = 60;
+      otpBtn.disabled = true;
+      otpBtn.classList.add('opacity-60', 'cursor-not-allowed');
+      otpBtn.textContent = `${countdown}s 后重新获取`;
+
+      const timer = setInterval(() => {
+        countdown--;
+        if (countdown <= 0) {
+          clearInterval(timer);
+          otpBtn.disabled = false;
+          otpBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+          otpBtn.textContent = '获取邮箱验证码';
+        } else {
+          otpBtn.textContent = `${countdown}s 后重新获取`;
+        }
+      }, 1000);
+    });
+  </script>
+</body></html>

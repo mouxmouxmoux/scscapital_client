@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-Hans"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>A-03 客户详情与维护页 - 香港私募基金投资者生命周期管理系统</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#43474c",
+            "secondary-fixed": "#ffdeae",
+            "outline-variant": "#c3c7cd",
+            "background": "#f8f9fb",
+            "tertiary-fixed": "#9bf5c1",
+            "primary-fixed-dim": "#b3c9e0",
+            "inverse-on-surface": "#eff1f3",
+            "on-surface": "#191c1e",
+            "surface": "#f8f9fb",
+            "primary": "#000f1d",
+            "surface-tint": "#4c6075",
+            "on-secondary-container": "#7a5c2b",
+            "surface-container": "#eceef0",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#788da3",
+            "primary-fixed": "#cfe5fd",
+            "secondary-fixed-dim": "#e8c086",
+            "surface-variant": "#e0e3e5",
+            "on-tertiary-fixed-variant": "#005232",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#281800",
+            "on-tertiary-fixed": "#002111",
+            "inverse-primary": "#b3c9e0",
+            "primary-container": "#0f2537",
+            "secondary": "#775928",
+            "surface-bright": "#f8f9fb",
+            "surface-dim": "#d8dadc",
+            "error": "#ba1a1a",
+            "inverse-surface": "#2d3133",
+            "tertiary-container": "#002a17",
+            "on-error": "#ffffff",
+            "on-secondary-fixed-variant": "#5d4213",
+            "secondary-container": "#ffd79b",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e6e8ea",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e0e3e5",
+            "surface-container-low": "#f2f4f6",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed": "#061d2f",
+            "on-primary-fixed-variant": "#34495c",
+            "outline": "#74777d",
+            "on-background": "#191c1e",
+            "tertiary-fixed-dim": "#7fd9a6",
+            "on-tertiary-container": "#419b6d",
+            "tertiary": "#001207"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "margin": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter", "Noto Sans SC", "sans-serif"],
+            "body-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "body-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-md": ["Inter", "Noto Sans SC", "sans-serif"],
+            "headline-sm": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "label-sm": ["Inter", "Noto Sans SC", "sans-serif"],
+            "body-md": ["Noto Sans", "Noto Sans SC", "sans-serif"],
+            "headline-lg": ["Noto Sans", "Noto Sans SC", "sans-serif"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "headline-sm": ["17px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex">
+<!-- 左侧固定导航栏 (220px 宽，深海军蓝 #0f2537) -->
+<aside class="w-[220px] shrink-0 bg-primary-container text-on-primary flex flex-col justify-between fixed inset-y-0 left-0 z-30">
+<div>
+<!-- 品牌标识 -->
+<div class="h-16 px-5 flex items-center border-b border-on-primary-fixed-variant/30">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-fixed" style="font-size: 22px;">account_balance</span>
+<span class="font-headline-sm text-headline-sm text-on-primary tracking-tight">私募基金后台</span>
+</div>
+</div>
+<!-- 6 个导航项：客户（当前选中/Active）、基金、申购、赎回、份额、NAV -->
+<nav aria-label="主导航" class="px-3 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-on-primary-fixed-variant/30 hover:text-on-primary font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined">pie_chart</span>
+<span>基金</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded bg-on-primary-fixed-variant/60 text-on-primary font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-primary-fixed">groups</span>
+<span>客户</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-on-primary-fixed-variant/30 hover:text-on-primary font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined">add_card</span>
+<span>申购</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-on-primary-fixed-variant/30 hover:text-on-primary font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined">currency_exchange</span>
+<span>赎回</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-on-primary-fixed-variant/30 hover:text-on-primary font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span>份额</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-on-primary-container hover:bg-on-primary-fixed-variant/30 hover:text-on-primary font-label-lg text-label-lg transition-colors" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span>NAV</span>
+</a>
+</nav>
+</div>
+<!-- 底部版本信息 -->
+<div class="px-5 py-4 border-t border-on-primary-fixed-variant/30">
+<p class="font-label-sm text-label-sm text-on-primary-container tabular-nums">HK PE Lifecycle v2.4</p>
+</div>
+</aside>
+<!-- 主工作区 (右侧自适应，1440px 桌面端布局) -->
+<div class="flex-1 pl-[220px] flex flex-col min-w-0">
+<!-- 顶部面包屑与角色栏 -->
+<header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-8 flex items-center justify-between sticky top-0 z-20">
+<!-- 左侧面包屑 -->
+<nav aria-label="面包屑导航" class="flex items-center gap-2 font-body-md text-body-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">客户管理</a>
+<span class="text-outline">/</span>
+<a class="hover:text-primary transition-colors" href="#">客户列表</a>
+<span class="text-outline">/</span>
+<span class="text-on-surface font-label-lg text-label-lg">鼎盛资本控股有限公司</span>
+</nav>
+<!-- 右侧角色与登出 -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-surface-tint" style="font-size: 18px;">verified_user</span>
+<span class="text-on-surface font-medium">张伟明</span>
+<span class="text-outline">·</span>
+<span>L3 关键结果维护</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-md text-label-md transition-colors min-h-[36px]" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">logout</span>
+<span>安全登出</span>
+</button>
+</div>
+</header>
+<!-- 页面主体内容 -->
+<main class="flex-1 p-8 max-w-[1220px] w-full mx-auto space-y-6">
+<!-- 顶部客户概览与准入状态维护卡片（2栏布局） -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<div class="grid grid-cols-12 gap-8 items-start">
+<!-- 左侧摘要 (5 cols) -->
+<div class="col-span-5 space-y-4">
+<div class="space-y-2.5">
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant font-label-md text-label-md">
+                  机构投资者
+                </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-secondary-container text-on-secondary-fixed-variant font-label-md text-label-md" id="current-status-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>待确认</span>
+</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">
+                鼎盛资本控股有限公司
+              </h1>
+</div>
+<div class="pt-3 border-t border-outline-variant/60 flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant tabular-nums">
+<span class="material-symbols-outlined text-outline" style="font-size: 16px;">schedule</span>
+<span>资料最近更新：2026-12-10 16:15 HKT</span>
+</div>
+</div>
+<!-- 右侧 L3 操作面板 (7 cols) -->
+<div class="col-span-7 bg-surface-container-low border border-outline-variant rounded-lg p-5">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-primary">L3 准入状态维护</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">权限等级：L3 关键结果维护</span>
+</div>
+<form class="space-y-4" id="l3-status-form">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="onboarding-status">
+                    变更准入状态
+                  </label>
+<select class="w-full h-[44px] px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:border-primary-container focus:ring-0" id="onboarding-status" name="status">
+<option value="已准入">已准入</option>
+<option value="未通过">未通过</option>
+<option value="暂停">暂停</option>
+<option value="失效">失效</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="result-date">
+                    结果日期 (HKT)
+                  </label>
+<input class="w-full h-[44px] px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body-md text-body-md tabular-nums focus:border-primary-container focus:ring-0" id="result-date" name="resultDate" type="date" value="2026-12-11"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="result-note">
+                  结果说明
+                </label>
+<input class="w-full h-[44px] px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md focus:border-primary-container focus:ring-0" id="result-note" name="resultNote" placeholder="仅内部记录，不向客户暴露内部审核细节" type="text"/>
+</div>
+<div class="flex justify-end pt-1">
+<button class="h-[44px] px-5 rounded bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg transition-colors inline-flex items-center gap-2" id="open-confirm-modal-btn" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">gavel</span>
+<span>维护准入状态</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- 4 分区详情工作区 (4-Tab Detail Workspace) -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<!-- Tab 导航栏 -->
+<div class="border-b border-outline-variant px-6 flex items-center gap-8 bg-surface-container-lowest" role="tablist">
+<button aria-selected="true" class="tab-btn py-4 border-b-2 border-primary-container text-primary font-label-lg text-label-lg transition-colors" data-tab="tab-basic" role="tab" type="button">
+            基础资料与 UBO
+          </button>
+<button aria-selected="false" class="tab-btn py-4 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" data-tab="tab-kyc" role="tab" type="button">
+            KYC/AML 与 PI 文件
+          </button>
+<button aria-selected="false" class="tab-btn py-4 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" data-tab="tab-bank" role="tab" type="button">
+            银行账户
+          </button>
+<button aria-selected="false" class="tab-btn py-4 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors" data-tab="tab-holdings" role="tab" type="button">
+            关联持仓与交易（只读）
+          </button>
+</div>
+<!-- Tab 1 内容：基础资料与 UBO (默认激活) -->
+<div class="tab-panel p-6 space-y-8" id="tab-basic">
+<!-- 顶部操作栏 -->
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/60">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">基础资料</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">机构注册信息与授权代表联系方式</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+                已准入客户核心资料默认锁定，变更需线下核实
+              </span>
+<button class="h-[44px] px-4 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-lg text-label-lg inline-flex items-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-size: 18px;">lock_open</span>
+<span>解锁 / 代改核心资料</span>
+</button>
+</div>
+</div>
+<!-- 2 列结构化描述网格（基础资料） -->
+<div class="grid grid-cols-2 gap-x-10 gap-y-5">
+<div class="pb-3 border-b border-outline-variant/50">
+<dt class="font-label-md text-label-md text-on-surface-variant mb-1">机构名称</dt>
+<dd class="font-body-md text-body-md text-on-surface font-medium">鼎盛资本控股有限公司</dd>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<dt class="font-label-md text-label-md text-on-surface-variant mb-1">注册地</dt>
+<dd class="font-body-md text-body-md text-on-surface font-medium">香港</dd>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<dt class="font-label-md text-label-md text-on-surface-variant mb-1">商业登记证号</dt>
+<dd class="font-body-md text-body-md text-on-surface font-medium tabular-nums">73829104-000-08-24-5</dd>
+</div>
+<div class="pb-3 border-b border-outline-variant/50">
+<dt class="font-label-md text-label-md text-on-surface-variant mb-1">注册地址</dt>
+<dd class="font-body-md text-body-md text-on-surface font-medium">香港中环金融街 8 号国际金融中心二期 38 楼</dd>
+</div>
+<div class="col-span-2 pb-3 border-b border-outline-variant/50">
+<dt class="font-label-md text-label-md text-on-surface-variant mb-1">授权代表姓名及联系信息</dt>
+<dd class="font-body-md text-body-md text-on-surface font-medium tabular-nums">
+                李明轩 · +852 2890 1122 · mx.li@dingshengcap.hk
+              </dd>
+</div>
+</div>
+<!-- UBO 与董事只读表格 -->
+<div class="space-y-3 pt-2">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-primary">最终实益拥有人 (UBO) 与董事名录</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">只读记录 · 共 3 名成员</span>
+</div>
+<div class="border border-outline-variant rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">姓名</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">角色（董事/UBO）</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant text-right">持股比例</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">证件号</th>
+<th class="py-3 px-4 font-label-md text-label-md text-on-surface-variant">税务居民身份</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/70 font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-4 font-medium">李明轩</td>
+<td class="py-3 px-4">董事 / UBO</td>
+<td class="py-3 px-4 text-right tabular-nums">60%</td>
+<td class="py-3 px-4 tabular-nums">H88****(1)</td>
+<td class="py-3 px-4">中国香港</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-4 font-medium">陈雅婷</td>
+<td class="py-3 px-4">董事</td>
+<td class="py-3 px-4 text-right tabular-nums">0%</td>
+<td class="py-3 px-4 tabular-nums">P12****(5)</td>
+<td class="py-3 px-4">中国香港</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-4 font-medium">鼎盛控股（开曼）有限公司</td>
+<td class="py-3 px-4">UBO</td>
+<td class="py-3 px-4 text-right tabular-nums">40%</td>
+<td class="py-3 px-4 tabular-nums">CR-298412</td>
+<td class="py-3 px-4">开曼群岛</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Tab 2 占位视图：KYC/AML 与 PI 文件 -->
+<div class="tab-panel hidden p-6" id="tab-kyc">
+<div class="py-12 text-center space-y-2">
+<span class="material-symbols-outlined text-outline" style="font-size: 32px;">folder_shared</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">KYC/AML 与 PI 文件</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">专业投资者（PI）认定文件、反洗钱尽职调查归档记录视图。</p>
+</div>
+</div>
+<!-- Tab 3 占位视图：银行账户 -->
+<div class="tab-panel hidden p-6" id="tab-bank">
+<div class="py-12 text-center space-y-2">
+<span class="material-symbols-outlined text-outline" style="font-size: 32px;">account_balance_wallet</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">银行账户</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">已核验的香港及离岸清算银行账户信息。</p>
+</div>
+</div>
+<!-- Tab 4 占位视图：关联持仓与交易（只读） -->
+<div class="tab-panel hidden p-6" id="tab-holdings">
+<div class="py-12 text-center space-y-2">
+<span class="material-symbols-outlined text-outline" style="font-size: 32px;">receipt_long</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">关联持仓与交易（只读）</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">该机构投资者名下基金份额持仓与历史申赎流水。</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- 二次确认弹窗 (L3 维护准入状态) -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-primary/40 backdrop-blur-[1px]" id="confirm-modal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg w-full max-w-md p-6 space-y-5">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5" style="font-size: 24px;">warning</span>
+<div class="space-y-1">
+<h3 class="font-headline-md text-headline-md text-primary">确认维护准入状态</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            您即将把「鼎盛资本控股有限公司」的准入状态变更为 <strong class="text-on-surface" id="modal-target-status">已准入</strong>，此操作将记录至审计日志。
+          </p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded p-3 space-y-1 font-body-sm text-body-sm text-on-surface-variant">
+<div>结果日期：<span class="text-on-surface font-medium tabular-nums" id="modal-target-date">2026-12-11</span></div>
+<div>操作员：<span class="text-on-surface font-medium">张伟明 (L3)</span></div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-1">
+<button class="h-[44px] px-4 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label-lg text-label-lg transition-colors" id="cancel-confirm-btn" type="button">
+          取消
+        </button>
+<button class="h-[44px] px-5 rounded bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg transition-colors" id="execute-confirm-btn" type="button">
+          确认提交
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Tab 切换逻辑
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-tab');
+
+        tabBtns.forEach(b => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('border-primary-container', 'text-primary');
+          b.classList.add('border-transparent', 'text-on-surface-variant');
+        });
+
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.remove('border-transparent', 'text-on-surface-variant');
+        btn.classList.add('border-primary-container', 'text-primary');
+
+        tabPanels.forEach(panel => {
+          if (panel.id === targetId) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // L3 准入状态维护二次确认弹窗
+    const openModalBtn = document.getElementById('open-confirm-modal-btn');
+    const confirmModal = document.getElementById('confirm-modal');
+    const cancelBtn = document.getElementById('cancel-confirm-btn');
+    const executeBtn = document.getElementById('execute-confirm-btn');
+    const statusSelect = document.getElementById('onboarding-status');
+    const dateInput = document.getElementById('result-date');
+    const modalTargetStatus = document.getElementById('modal-target-status');
+    const modalTargetDate = document.getElementById('modal-target-date');
+    const currentStatusBadge = document.getElementById('current-status-badge');
+
+    openModalBtn.addEventListener('click', () => {
+      modalTargetStatus.textContent = statusSelect.value;
+      modalTargetDate.textContent = dateInput.value || '未指定';
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    });
+
+    const closeModal = () => {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    };
+
+    cancelBtn.addEventListener('click', closeModal);
+
+    executeBtn.addEventListener('click', () => {
+      const newStatus = statusSelect.value;
+      currentStatusBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant"></span><span>${newStatus}</span>`;
+      currentStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-label-md';
+      closeModal();
+    });
+  </script>
+</body></html>
